@@ -1,0 +1,7 @@
+opencv-python==4.13.0.92
+numpy==2.3.5
+matplotlib==3.10.8
+ultralytics==8.4.215
+onnx==1.23.2
+PyYAML==6.0.3
+jupyter
