@@ -4,7 +4,14 @@ Group members are Ganesh Mishra, Lakshya Sharma and Sagar Patel.
 
 This project develops and evaluates a registered OpenCV inspection pipeline and compares it with YOLOv8n on DeepPCB.
 
-## Files
+## Submit these two files
+
+- [Project report](Circuit%20Board%20Defect%20Detection%20Report.docx)
+- [Self-contained Jupyter notebook](Circuit%20Board%20Defect%20Detection.ipynb)
+
+The notebook embeds the comparison ONNX model and the local training history. It restores the model automatically and downloads DeepPCB on the first run. Only the report and notebook are needed for submission.
+
+## Supporting project files
 
 - [Executed Jupyter notebook](Circuit%20Board%20Defect%20Detection.ipynb) contains the classical methods, registered detector and pretrained comparison.
 - [Expanded Word report](Circuit%20Board%20Defect%20Detection%20Report.docx) explains the implementation, research, ethics and local training.
@@ -25,9 +32,9 @@ python -m pip install -r requirements.txt
 jupyter notebook
 ```
 
-Open the project notebook and select Run All. Keep the ONNX file in the notebook's working folder to reuse the saved export. The first run downloads the DeepPCB archive. The ONNX file contains the published comparison model.
+Open the project notebook and select Run All. The notebook restores its embedded ONNX model automatically. The first run downloads the DeepPCB archive.
 
-The notebook loads the supplied ONNX file directly. Its installation code cell installs only OpenCV, NumPy and Matplotlib. It also contains a Canny and contour comparison and an epoch-history plot.
+The notebook loads its embedded ONNX model through OpenCV DNN. Its installation code cell installs only OpenCV, NumPy and Matplotlib. It also contains a Canny and contour comparison and an epoch-history plot.
 
 To reproduce local training, use a separate Python environment with requirements-training.txt. Apple Silicon uses the MPS device. Other machines can use --device cpu.
 
