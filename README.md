@@ -27,9 +27,14 @@ jupyter notebook
 
 Open the project notebook and select Run All. Keep the ONNX file in the notebook's working folder to reuse the saved export. The first run downloads the DeepPCB archive. The ONNX file contains the published comparison model.
 
-To reproduce local training, run the following command. Apple Silicon uses the MPS device. Other machines can use --device cpu.
+The notebook loads the supplied ONNX file directly. Its installation code cell installs only OpenCV, NumPy and Matplotlib. It also contains a Canny and contour comparison and an epoch-history plot.
+
+To reproduce local training, use a separate Python environment with requirements-training.txt. Apple Silicon uses the MPS device. Other machines can use --device cpu.
 
 ```sh
+python3.12 -m venv .venv-training
+source .venv-training/bin/activate
+python -m pip install -r requirements-training.txt
 PYTORCH_ENABLE_MPS_FALLBACK=1 python train.py --device mps --epochs 20
 ```
 
@@ -64,3 +69,5 @@ DeepPCB uses prepared grayscale images and includes artificial defects. Performa
 - [OpenCV documentation](https://docs.opencv.org/4.x/)
 
 The published checkpoint is credited to PCB-Prune-YOLO. The locally trained checkpoint was fine-tuned from general-purpose YOLOv8n COCO weights. Consult the upstream sources for their respective licences and terms.
+
+The published checkpoint's pinned model card declares an MIT licence. Ultralytics distributes its source under AGPL-3.0 and offers enterprise licensing. The model-card declaration and Ultralytics software licence describe separate upstream materials.
