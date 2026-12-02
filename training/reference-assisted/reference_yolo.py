@@ -25,7 +25,8 @@ if __name__=='__main__':
     checkpoint=Path(model.trainer.best)
     scores=YOLO(str(checkpoint)).val(data=str(config),split='test',imgsz=960,batch=4,
         device=args.device,workers=0,project=str(args.output/'runs'),name='test',plots=True)
-    result={'checkpoint':str(checkpoint),'training_images':451,'validation_images':27,'test_images':100,
+    counts={split:len(list((args.data/'images'/split).glob('*.png'))) for split in ('train','val','test')}
+    result={'checkpoint':str(checkpoint),'training_images':counts['train'],'validation_images':counts['val'],'test_images':counts['test'],
         'input':'reference context plus positive and negative difference channels; requires paired template',
         'precision':float(scores.box.mp),'recall':float(scores.box.mr),'mAP50':float(scores.box.map50),
         'mAP50_95':float(scores.box.map),'test_board_ids':['11','12']}

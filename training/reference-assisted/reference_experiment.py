@@ -76,7 +76,8 @@ def prepare_data(archive_path, data):
                 labels.append(f'{class_map[parts[2]]} {(x1+x2)/(2*w):.8f} {(y1+y2)/(2*h):.8f} {(x2-x1)/w:.8f} {(y2-y1)/h:.8f}')
             stem='pku_'+Path(filename).stem
             for sub in ('images','labels'):(data/sub/split).mkdir(parents=True,exist_ok=True)
-            cv.imwrite(str(data/'images'/split/(stem+'.png')),image)
+            if not cv.imwrite(str(data/'images'/split/(stem+'.png')),image):
+                raise OSError(f'Cannot save {stem}.png')
             (data/'labels'/split/(stem+'.txt')).write_text('\n'.join(labels)+'\n')
             records.append({'filename':parts[3],'board':board,'split':split})
     (data/'split_provenance.json').write_text(json.dumps(records,indent=2))
@@ -109,7 +110,7 @@ def train(data, output, device, epochs, initialize=None, learning_rate=.0003):
     loss_function=torch.nn.CrossEntropyLoss()
     mean=torch.tensor([.485,.456,.406],device=device)[None,:,None,None]
     std=torch.tensor([.229,.224,.225],device=device)[None,:,None,None]
-    output.mkdir(parents=True,exist_ok=True);history=[];best=0
+    output.mkdir(parents=True,exist_ok=True);history=[];best=-1
     detector=Detector.__new__(Detector);detector.model=model;detector.device=torch.device(device);detector.svm=False;detector.padding_by_class=None
     for epoch in range(epochs):
         model.train();order=torch.randperm(len(x));losses=[]
@@ -127,7 +128,8 @@ def train(data, output, device, epochs, initialize=None, learning_rate=.0003):
             best=score;torch.save(model.cpu().state_dict(),output/'best.pt');model.to(device)
         (output/'history.json').write_text(json.dumps(history,indent=2))
     result=evaluate(Detector(output/'best.pt',device),[sample(p,data) for p in sorted((data/'images'/'test').glob('*.png'))])
-    result.update(validation_mAP50=best,requires='Aligned matching defect-free reference image',training_images=451,validation_images=27)
+    result.update(validation_mAP50=best,requires='Aligned matching defect-free reference image',
+                  training_images=len(list((data/'images'/'train').glob('*.png'))),validation_images=len(validation))
     (output/'result.json').write_text(json.dumps(result,indent=2));print(result)
 
 
