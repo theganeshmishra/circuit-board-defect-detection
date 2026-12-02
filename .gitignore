@@ -10,3 +10,8 @@ training/dataset/
 training/yolov8n.pt
 # New runs are local. The recorded experiment is already tracked.
 training/runs/
+
+# Reference-assisted experiment local datasets
+training/reference-assisted/reference-data/
+training/reference-assisted/PKU-PCB.zip
+training/reference-assisted/new-run/

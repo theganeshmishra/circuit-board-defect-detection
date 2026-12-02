@@ -1,0 +1,6 @@
+{
+  "validation_mAP50": 0.8653900302595956,
+  "test_mAP50": 0.8372146718458519,
+  "test_images": 100,
+  "task": "Class-aware reference-assisted defect detection. Uses matched normal template."
+}

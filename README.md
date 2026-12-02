@@ -99,3 +99,13 @@ The two test sources differ strongly in appearance. The separate scores show how
 The checkpoint was selected on the combined validation set. Metrics are class-aware Ultralytics detection metrics. The PKU test subset has five represented defect classes.
 
 [PKU source](https://robotics.pkusz.edu.cn/resources/datasetENG/) · [Preparation and training code](https://github.com/theganeshmishra/circuit-board-defect-detection/blob/main/training/expand_training.py) · [Saved results](https://github.com/theganeshmishra/circuit-board-defect-detection/tree/main/training/expanded)
+
+## Further local training with normal reference templates
+
+A reference-assisted OpenCV and MobileNetV3 region detector achieved **84.58% class-aware mAP@0.50** on the 100 held-out PKU images, after 15 initial epochs and a separate 15-epoch refinement phase. Its checkpoint and box padding were selected on validation board 10, where the selected pipeline scored 97.27%. Test boards 11 and 12 were excluded from selection.
+
+This result requires an aligned normal template and uses a separate detector from the original DeepPCB model. The original DeepPCB result is 95.90% mAP@0.50. **The requested 90% target has not been achieved on both datasets.** Short-circuit AP on the PKU test boards is 42.06%, while the other four classes range from 90.82% to 99.47%.
+
+[Saved models, training histories, results and reproduction instructions](training/reference-assisted/) include the completed reference-assisted YOLO comparison, region classifier and validation calibration. Raw archives and full-resolution PKU images are kept local.
+
+The completed reference-assisted YOLOv8n comparison achieved **87.11% test mAP@0.50** on PKU, with 79.59% precision and 82.40% recall. Its best validation mAP was 70.47%, below the region pipeline’s calibrated validation score. This is the strongest observed PKU test result among these experiments, and it remains below 90%. The validation-selected region pipeline is retained separately with its 84.58% test result.

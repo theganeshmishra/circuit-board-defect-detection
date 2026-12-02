@@ -1,0 +1,79 @@
+{
+  "metric": "Class-aware mAP at IoU 0.50",
+  "selected_phase": "roi-cnn-refined",
+  "selection_rule": "Choose higher calibrated validation mAP, without using test scores.",
+  "checkpoint_sha256": "d8ca024afb9200565939dd3d9a93cd3e0971e75e1a5624f06a05043e5223cf0b",
+  "training_images": 451,
+  "validation_images": 27,
+  "test_images": 100,
+  "train_board_ids": [
+    "01",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09"
+  ],
+  "validation_board_ids": [
+    "10"
+  ],
+  "test_board_ids": [
+    "11",
+    "12"
+  ],
+  "requires": "Aligned defect-free reference of the same board",
+  "selected_validation_mAP50": 0.9726923076923077,
+  "calibration": {
+    "mAP50": 0.9726923076923077,
+    "per_class_AP50": {
+      "0": 0.995,
+      "1": 0.915,
+      "2": 0.995,
+      "3": 0.9934615384615383,
+      "4": 0.965
+    },
+    "images": 27,
+    "padding_by_class": [
+      10,
+      20,
+      8,
+      10,
+      8
+    ],
+    "selection": "Validation board 10 only; classifier crop padding remains 12"
+  },
+  "selected_test": {
+    "mAP50": 0.8458263376406245,
+    "per_class_AP50": {
+      "0": 0.9487370111886562,
+      "1": 0.4205834316555014,
+      "2": 0.9947029702970297,
+      "3": 0.9082020638818111,
+      "4": 0.9569062111801243
+    },
+    "images": 100
+  },
+  "DeepPCB_original_test_mAP50": 0.958968990626904,
+  "target_mAP50": 0.9,
+  "target_met_on_both": false,
+  "source_specific_models": true,
+  "SVM_test_mAP50": 0.7281414422485796,
+  "phase1_unadjusted_test_mAP50": 0.8389425309553118,
+  "phase2_unadjusted_test_mAP50": 0.8372146718458519,
+  "reference_yolo": {
+    "checkpoint": "/Users/ganeshmishra/Documents/Codex/2026-11-10/files-mentioned-by-the-user-final/work/pku-reference/runs/train/weights/best.pt",
+    "training_images": 451,
+    "validation_images": 27,
+    "test_images": 100,
+    "input": "reference context plus positive and negative difference channels; requires paired template",
+    "precision": 0.7959022384835636,
+    "recall": 0.8239899916710021,
+    "mAP50": 0.8710976192104395,
+    "mAP50_95": 0.46154515848074984,
+    "test_board_ids": [
+      "11",
+      "12"
+    ]
+  }
+}

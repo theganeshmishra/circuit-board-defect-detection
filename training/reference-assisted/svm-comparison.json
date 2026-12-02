@@ -1,0 +1,13 @@
+{
+  "model": "OpenCV HOG and topology SVM with reference difference proposals",
+  "validation_mAP50": 0.7478904975267044,
+  "test_mAP50": 0.7281414422485796,
+  "test_images": 100,
+  "requires": "Matching defect-free reference template",
+  "settings": [
+    30,
+    4,
+    12,
+    7
+  ]
+}

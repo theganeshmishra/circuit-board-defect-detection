@@ -1,0 +1,15 @@
+{
+  "checkpoint": "/Users/ganeshmishra/Documents/Codex/2026-11-10/files-mentioned-by-the-user-final/work/pku-reference/runs/train/weights/best.pt",
+  "training_images": 451,
+  "validation_images": 27,
+  "test_images": 100,
+  "input": "reference context plus positive and negative difference channels; requires paired template",
+  "precision": 0.7959022384835636,
+  "recall": 0.8239899916710021,
+  "mAP50": 0.8710976192104395,
+  "mAP50_95": 0.46154515848074984,
+  "test_board_ids": [
+    "11",
+    "12"
+  ]
+}
