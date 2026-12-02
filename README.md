@@ -13,7 +13,12 @@ The notebook embeds its comparison model and local training history. It download
 
 ## Run the notebook
 
-Use Python 3.12. Open the notebook in Jupyter or VS Code, run the installation cell, then select Run All. Installation and the first data download need internet access. The model and history need no separate download.
+Open the latest notebook and choose **Run All** from the top. The first code cell installs missing NumPy, OpenCV (`cv2`) and Matplotlib packages into the notebook's current Python environment. Existing installations are reused. Internet is needed for installation and the first dataset download. A CPU runtime is sufficient; full evaluation takes several minutes and prints progress.
+
+- **Google Colab:** [Open the notebook](https://colab.research.google.com/github/theganeshmishra/circuit-board-defect-detection/blob/main/Circuit%20Board%20Defect%20Detection.ipynb), then select **Runtime → Run all**.
+- **VS Code:** install the Python and Jupyter extensions, open the `.ipynb`, select a Python 3.10+ kernel at the top right and choose **Run All**. The kernel selector determines where libraries are installed.
+
+If you previously imported libraries and then changed packages, restart the kernel once before Run All.
 
 Alternatively, install the notebook environment from the repository root.
 
@@ -24,7 +29,7 @@ python -m pip install -r requirements.txt
 jupyter notebook
 ```
 
-The simplified notebook passed execution from top to bottom. Its embedded model was also verified by loading it in OpenCV and running inference.
+The updated notebook passed execution from top to bottom in a fresh Python 3.12 kernel that started without OpenCV. Setup automatically installed OpenCV 4.11.0, downloaded the dataset, and completed all evaluation and plotting cells. The registered pipeline reproduced 73.00% F1 and the published comparison reproduced 94.00% F1. This is a local clean-environment check; the Colab interface itself was not used for this test.
 
 ## Results
 
