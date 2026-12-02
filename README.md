@@ -76,3 +76,26 @@ python train.py --device cpu --evaluate runs/train/weights/best.pt
 DeepPCB contains prepared images and artificial defects. New cameras, physical defects and unseen board designs require additional evaluation.
 
 The published comparison checkpoint is credited to PCB-Prune-YOLO. Its pinned model card declares MIT. Local training initialized from general COCO weights. Ultralytics source uses AGPL-3.0 and offers enterprise licensing. Consult the upstream sources for their respective terms.
+
+## Additional training with PKU PCB images
+
+A five-epoch fine-tuning experiment added 578 compatible PKU-PCB images to DeepPCB. The PKU images have simulated defects from different board designs. Five classes align with our labels. Missing-hole images were excluded because that category differs from pin-hole.
+
+| Split | DeepPCB | Additional PKU | Total |
+|---|---:|---:|---:|
+| Training | 800 | 451 | 1,251 |
+| Validation | 200 | 27 | 227 |
+| Test | 500 | 100 | 600 |
+
+PKU board 10 is used for validation. Boards 11 and 12 are reserved for testing. Other PKU boards supply training images. No rotated duplicates or generated crops were added.
+
+| Test source | Before mAP@0.50 | After mAP@0.50 | After mAP@0.50–0.95 |
+|---|---:|---:|---:|
+| DeepPCB, 500 images | 95.90% | 95.35% | 62.36% |
+| PKU, 100 images | 0.03% | 2.71% | 0.89% |
+
+The two test sources differ strongly in appearance. The separate scores show how each model handles that difference. This is an additional experiment. The earlier 20-epoch DeepPCB training results remain documented as that run's results. Both datasets contain artificial defects, so this evaluation does not establish performance on real factory defects.
+
+The checkpoint was selected on the combined validation set. Metrics are class-aware Ultralytics detection metrics. The PKU test subset has five represented defect classes.
+
+[PKU source](https://robotics.pkusz.edu.cn/resources/datasetENG/) · [Preparation and training code](https://github.com/theganeshmishra/circuit-board-defect-detection/blob/main/training/expand_training.py) · [Saved results](https://github.com/theganeshmishra/circuit-board-defect-detection/tree/main/training/expanded)
