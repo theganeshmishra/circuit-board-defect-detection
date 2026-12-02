@@ -1,0 +1,19 @@
+{
+  "mAP50": 0.9726923076923077,
+  "per_class_AP50": {
+    "0": 0.995,
+    "1": 0.915,
+    "2": 0.995,
+    "3": 0.9934615384615383,
+    "4": 0.965
+  },
+  "images": 27,
+  "padding_by_class": [
+    10,
+    20,
+    8,
+    10,
+    8
+  ],
+  "selection": "Validation board 10 only; classifier crop padding remains 12"
+}

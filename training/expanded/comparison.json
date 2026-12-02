@@ -1,0 +1,48 @@
+{
+  "epochs": 5,
+  "initial_checkpoint": "/Users/ganeshmishra/Documents/Codex/2026-11-10/files-mentioned-by-the-user-final/outputs/circuit-board-defect-detection/training/runs/train/weights/best.pt",
+  "best_checkpoint": "/Users/ganeshmishra/Documents/Codex/2026-11-10/files-mentioned-by-the-user-final/work/expanded-training/runs/expanded-train/weights/best.pt",
+  "combined_counts": {
+    "train": 1251,
+    "val": 227,
+    "test": 600
+  },
+  "pku_counts": {
+    "train": 451,
+    "val": 27,
+    "test": 100
+  },
+  "before": {
+    "deeppcb": {
+      "precision": 0.9443918609737643,
+      "recall": 0.9115187003273798,
+      "mAP50": 0.958968990626904,
+      "mAP50_95": 0.6990619131212324,
+      "output": "/Users/ganeshmishra/Documents/Codex/2026-11-10/files-mentioned-by-the-user-final/work/expanded-training/runs/before-deeppcb"
+    },
+    "pku": {
+      "precision": 0.0009219858156028368,
+      "recall": 0.05148514851485149,
+      "mAP50": 0.00030493822485555734,
+      "mAP50_95": 7.374310520500168e-05,
+      "output": "/Users/ganeshmishra/Documents/Codex/2026-11-10/files-mentioned-by-the-user-final/work/expanded-training/runs/before-pku"
+    }
+  },
+  "after": {
+    "deeppcb": {
+      "precision": 0.9373486241247176,
+      "recall": 0.9085109468243937,
+      "mAP50": 0.9534844264990768,
+      "mAP50_95": 0.623645252363642,
+      "output": "/Users/ganeshmishra/Documents/Codex/2026-11-10/files-mentioned-by-the-user-final/work/expanded-training/runs/after-deeppcb"
+    },
+    "pku": {
+      "precision": 0.25023865762790554,
+      "recall": 0.051079621377722415,
+      "mAP50": 0.027116007853345125,
+      "mAP50_95": 0.00894242282662731,
+      "output": "/Users/ganeshmishra/Documents/Codex/2026-11-10/files-mentioned-by-the-user-final/work/expanded-training/runs/after-pku"
+    }
+  },
+  "note": "PKU test board designs 11 and 12 are excluded from training and validation."
+}
