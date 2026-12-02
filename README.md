@@ -16,20 +16,20 @@ The notebook embeds its comparison model and local training history. It download
 Open the latest notebook and choose **Run All** from the top. The first code cell installs missing NumPy, OpenCV (`cv2`) and Matplotlib packages into the notebook's current Python environment. Existing installations are reused. Internet is needed for installation and the first dataset download. A CPU runtime is sufficient; full evaluation takes several minutes and prints progress.
 
 - **Google Colab:** [Open the notebook](https://colab.research.google.com/github/theganeshmishra/circuit-board-defect-detection/blob/main/Circuit%20Board%20Defect%20Detection.ipynb), then select **Runtime → Run all**.
-- **VS Code:** install the Python and Jupyter extensions, open the `.ipynb`, select a Python 3.10+ kernel at the top right and choose **Run All**. The kernel selector determines where libraries are installed.
+- **VS Code:** install the Python and Jupyter extensions, open the `.ipynb`, select a Python 3.8+ kernel at the top right and choose **Run All**. The kernel selector determines where libraries are installed.
 
 If you previously imported libraries and then changed packages, restart the kernel once before Run All.
 
 Alternatively, install the notebook environment from the repository root.
 
 ```sh
-python3.12 -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 jupyter notebook
 ```
 
-The updated notebook passed execution from top to bottom in a fresh Python 3.12 kernel that started without OpenCV. Setup automatically installed OpenCV 4.11.0, downloaded the dataset, and completed all evaluation and plotting cells. The registered pipeline reproduced 73.00% F1 and the published comparison reproduced 94.00% F1. This is a local clean-environment check; the Colab interface itself was not used for this test.
+The updated notebook passed all 11 code cells on Python 3.9.6 in a new environment without OpenCV, NumPy or Matplotlib preinstalled. Setup installed OpenCV 4.11.0, NumPy 2.0.2 and Matplotlib 3.9.4 automatically, and all 500 test images completed. Results matched the previous Python 3.12 check: registered OpenCV F1 73.00%, published comparison F1 94.00%. The Python 3.10 restriction has been removed. These are local kernel tests; the Colab interface itself was not used for testing.
 
 ## Results
 
