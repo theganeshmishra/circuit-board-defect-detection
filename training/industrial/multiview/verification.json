@@ -1,0 +1,33 @@
+{
+  "python_kernel_checks": {
+    "3.9.6": {
+      "executed_cells": 13,
+      "errors": 0
+    },
+    "3.12": {
+      "executed_cells": 13,
+      "errors": 0
+    }
+  },
+  "public_evaluation_reproduces_all_four_metrics": true,
+  "model_hash_matches": true,
+  "frozen_checkpoint_hash_matches": true,
+  "report_unchanged": true,
+  "test_images": 478,
+  "test_boxes": 547,
+  "test_reused": true,
+  "baseline_test_mAP50": 0.7277331512491847,
+  "improved_test_mAP50": 0.7421512633192846,
+  "gain_percentage_points": 1.4418112070099909,
+  "note": "Local kernels tested; the Google Colab interface itself was not tested.",
+  "unit_tests_training_environment": {
+    "passed": 10,
+    "failed": 0
+  },
+  "unit_tests_opencv_python39_environment": {
+    "passed": 7,
+    "skipped_optional_training_tests": 3,
+    "failed": 0
+  },
+  "test_set_selection_rejected": true
+}

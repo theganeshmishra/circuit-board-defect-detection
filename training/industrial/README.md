@@ -31,6 +31,10 @@ All 4,789 images decoded successfully. No exact decoded-image duplicates or file
 
 One invalid zero-height box was excluded from `val/5799_t_038.txt`. That image and its four valid boxes were retained. The excluded row is absent from the release's corresponding COCO annotations, too. [data_summary.json](data_summary.json) records the exact excluded YOLO row and the per-class counts. All other YOLO annotations are preserved.
 
+## Improved inference code
+
+The [multiview implementation](multiview/) improves the reused industrial benchmark from **72.77% to 74.22% mAP@0.50**, using the same checkpoint. It runs original and horizontally flipped views, reverses the image transformation and merges matching predictions. Validation selected this method before testing. The original single-view training evidence below remains the baseline. The report describes that earlier study.
+
 ## Completed local training
 
 YOLOv8n completed **40 epochs**, initialized from general COCO weights. Training was interrupted after two epochs and resumed. Validation mAP@0.50–0.95 selected **epoch 40**. Test was not used for training or checkpoint selection.

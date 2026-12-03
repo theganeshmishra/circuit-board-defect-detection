@@ -14,11 +14,12 @@ if __name__ == "__main__":
     parser.add_argument("--checkpoint", type=Path, default=Path(__file__).with_name("best.pt"))
     parser.add_argument("--output", type=Path, default=Path(__file__).with_name("model.onnx"))
     parser.add_argument("--fp32", action="store_true", help="Keep full precision instead of FP16 weights.")
+    parser.add_argument("--size", type=int, default=320, help="Square ONNX canvas; multiview uses 352.")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as temporary:
         checkpoint = Path(temporary) / "model.pt"
         shutil.copy2(args.checkpoint, checkpoint)
-        exported = YOLO(str(checkpoint)).export(format="onnx", imgsz=320, opset=12,
+        exported = YOLO(str(checkpoint)).export(format="onnx", imgsz=args.size, opset=12,
                                                simplify=False, dynamic=False, batch=1, device="cpu")
         model = onnx.load(exported)
         if not args.fp32:

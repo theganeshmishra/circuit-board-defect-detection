@@ -1,0 +1,140 @@
+{
+  "protocol": "horizontal",
+  "validation": {
+    "mAP50": 0.8387216603554553,
+    "mAP50_95": 0.5927686481160954,
+    "precision": 0.8012842090748148,
+    "recall": 0.8011760477296577,
+    "per_class": [
+      {
+        "id": 0,
+        "name": "mouse_bite",
+        "AP50": 0.825782914845875,
+        "AP50_95": 0.5457601726423208
+      },
+      {
+        "id": 1,
+        "name": "missing_copper",
+        "AP50": 0.9328648276024313,
+        "AP50_95": 0.8151353162488583
+      },
+      {
+        "id": 2,
+        "name": "scratch",
+        "AP50": 0.9472696438321895,
+        "AP50_95": 0.8058089721270226
+      },
+      {
+        "id": 3,
+        "name": "spurious_copper",
+        "AP50": 0.7638845996030466,
+        "AP50_95": 0.5728889159262771
+      },
+      {
+        "id": 4,
+        "name": "copper_burr",
+        "AP50": 0.9170047426866936,
+        "AP50_95": 0.6135746117225045
+      },
+      {
+        "id": 5,
+        "name": "stain",
+        "AP50": 0.6082589302685686,
+        "AP50_95": 0.37140975831310286
+      },
+      {
+        "id": 6,
+        "name": "short",
+        "AP50": 0.8757883963907784,
+        "AP50_95": 0.5651291903937498
+      },
+      {
+        "id": 7,
+        "name": "open",
+        "AP50": 0.8389192276140596,
+        "AP50_95": 0.4524422475549267
+      }
+    ]
+  },
+  "test": {
+    "mAP50": 0.7421512633192846,
+    "mAP50_95": 0.5299059168037821,
+    "precision": 0.7097486492165936,
+    "recall": 0.7115696341566926,
+    "per_class": [
+      {
+        "id": 0,
+        "name": "mouse_bite",
+        "AP50": 0.7786215863403299,
+        "AP50_95": 0.5093552666555317,
+        "test_boxes": 91
+      },
+      {
+        "id": 1,
+        "name": "missing_copper",
+        "AP50": 0.9011761518215763,
+        "AP50_95": 0.7502841905427249,
+        "test_boxes": 132
+      },
+      {
+        "id": 2,
+        "name": "scratch",
+        "AP50": 0.9233623363296788,
+        "AP50_95": 0.6888103952847908,
+        "test_boxes": 92
+      },
+      {
+        "id": 3,
+        "name": "spurious_copper",
+        "AP50": 0.665353561483397,
+        "AP50_95": 0.5205336985699356,
+        "test_boxes": 43
+      },
+      {
+        "id": 4,
+        "name": "copper_burr",
+        "AP50": 0.8953430146362855,
+        "AP50_95": 0.6138703603850176,
+        "test_boxes": 76
+      },
+      {
+        "id": 5,
+        "name": "stain",
+        "AP50": 0.5503809053556639,
+        "AP50_95": 0.35186416233520157,
+        "test_boxes": 52
+      },
+      {
+        "id": 6,
+        "name": "short",
+        "AP50": 0.7801066969288087,
+        "AP50_95": 0.5247000601150494,
+        "test_boxes": 47
+      },
+      {
+        "id": 7,
+        "name": "open",
+        "AP50": 0.4428658536585366,
+        "AP50_95": 0.27982920054200544,
+        "test_boxes": 14
+      }
+    ]
+  },
+  "baseline_test_mAP50": 0.7277331512491847,
+  "baseline_test_mAP50_95": 0.5195921694549746,
+  "test_images": 478,
+  "selection": "Both validation measures improve; best validation mAP50-95.",
+  "limitation": "Official test reused after the baseline result was examined; not a fresh independent confirmation.",
+  "elapsed_seconds": 24.681598901748657,
+  "detector_checkpoint_sha256": "aefa50609fe54c62338b2b175fd86362fa9314b013be226ea2954980bc0c4f76",
+  "onnx_sha256": "ef4f1ef55a792759b84ded8e15184e31b4f5dbd0a4e636b45e57afe6f12e6e2a",
+  "demo": {
+    "sha256": "29e508c10cc0c98bf8305a4d848841650e9b0d5759c61554cfe12bef34c08437",
+    "precision": "FP16 weights, FP32 input/output",
+    "validation_images_checked": 16,
+    "maximum_raw_score_drift": 0.003241121768951416,
+    "note": "Notebook demo uses FP16; full benchmark uses the published FP32 ONNX export."
+  },
+  "test_evaluated": true,
+  "test_reused": true
+}

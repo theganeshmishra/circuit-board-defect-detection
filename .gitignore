@@ -21,3 +21,6 @@ training/reference-assisted/new-run/
 training/industrial/dataset/
 training/industrial/*.zip
 training/industrial/runs/
+training/industrial/refinement/cache/
+training/industrial/refinement-two-view/cache/
+training/industrial/multiview/runs/

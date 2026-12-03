@@ -1,0 +1,75 @@
+{
+  "frozen_detector_sha256": "aefa50609fe54c62338b2b175fd86362fa9314b013be226ea2954980bc0c4f76",
+  "baseline_validation": {
+    "mAP50": 0.8258543108342086,
+    "mAP50_95": 0.5817730733999484,
+    "precision": 0.7944035087629583,
+    "recall": 0.760788869415161,
+    "per_class": [
+      {
+        "id": 0,
+        "name": "mouse_bite",
+        "AP50": 0.8150360097803792,
+        "AP50_95": 0.5459928716904893
+      },
+      {
+        "id": 1,
+        "name": "missing_copper",
+        "AP50": 0.9341794638512945,
+        "AP50_95": 0.7991267408723297
+      },
+      {
+        "id": 2,
+        "name": "scratch",
+        "AP50": 0.9359305892214261,
+        "AP50_95": 0.7850407002642166
+      },
+      {
+        "id": 3,
+        "name": "spurious_copper",
+        "AP50": 0.7706339465582748,
+        "AP50_95": 0.577667890294175
+      },
+      {
+        "id": 4,
+        "name": "copper_burr",
+        "AP50": 0.9223171600237886,
+        "AP50_95": 0.5911422228192114
+      },
+      {
+        "id": 5,
+        "name": "stain",
+        "AP50": 0.593403956377639,
+        "AP50_95": 0.3528511554041735
+      },
+      {
+        "id": 6,
+        "name": "short",
+        "AP50": 0.868962463774566,
+        "AP50_95": 0.5645950925796844
+      },
+      {
+        "id": 7,
+        "name": "open",
+        "AP50": 0.7663708970863002,
+        "AP50_95": 0.4377679132753073
+      }
+    ]
+  },
+  "selected": null,
+  "training_crops_by_class": {
+    "mouse_bite": 1962,
+    "missing_copper": 4092,
+    "scratch": 840,
+    "spurious_copper": 1728,
+    "copper_burr": 3069,
+    "stain": 1479,
+    "short": 765,
+    "open": 303,
+    "background": 3670
+  },
+  "epochs": 20,
+  "selection": "maximum validation mAP50-95, alpha in [0.35,0.65,0.9]",
+  "limitation": "The official test is a reused benchmark, not a fresh independent confirmation.",
+  "test": "not evaluated: no candidate improved validation mAP50-95"
+}

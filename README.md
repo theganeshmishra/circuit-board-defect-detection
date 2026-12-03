@@ -29,6 +29,14 @@ jupyter notebook
 
 The updated notebook is checked from top to bottom on Python 3.9.6 and Python 3.12, including the new OpenCV model demonstration. The notebook setup previously passed a clean environment check with no OpenCV, NumPy or Matplotlib installed. These are local kernel checks; the Google Colab interface itself has not been used for testing.
 
+## Latest code improvement
+
+The validation-selected horizontal-flip method improved PCB-IND **test mAP@0.50 from 72.77% to 74.22%** and mAP@0.50–0.95 from 51.96% to 52.99%, on the same 478 test images. The checkpoint is unchanged. The code combines two views, maps boxes back into the original image and fuses matching regions. Both validation measures improved before the test evaluation was run.
+
+[Code, model and measured comparison](training/industrial/multiview/) include all five predefined validation protocols and the selected result. The official test set had already been examined for the baseline; this is a reused benchmark comparison, not a fresh independent confirmation. **The 90% target across all datasets remains unmet.**
+
+The notebook now demonstrates this improved inference code. The report retains the earlier baseline study.
+
 ## Measured results
 
 **Original DeepPCB localization comparison**, 500 test pairs, class-agnostic IoU ≥ 0.33:
@@ -47,11 +55,12 @@ The original OpenCV pipeline does not meet both 80% precision and recall targets
 | DeepPCB, YOLOv8n, 20 epochs | 500 | 95.90% | 69.91% |
 | PKU, reference-assisted YOLOv8n | 100 | 87.11% | 46.15% |
 | PKU, validation-selected region classifier | 100 | 84.58% | See saved results |
-| PCB-IND, eight-class YOLOv8n, 40 epochs | 478 | 72.77% | 51.96% |
+| PCB-IND, original eight-class YOLOv8n | 478 | 72.77% | 51.96% |
+| PCB-IND, validation-selected multiview code | 478 | 74.22% | 52.99% |
 
 mAP is a detection measure, not classification accuracy or the localization F1 above. These are different models, datasets and class sets. PKU models need matching normal templates; the industrial model uses a single AOI crop. **90% performance across all datasets has not been established.**
 
-The notebook recomputes the original 500-image comparison and reruns industrial one-image inference. The full industrial test metrics shown there are saved results from the original trained checkpoint on all 478 test images. Its embedded ONNX export is for the inference demonstration.
+The notebook recomputes the original 500-image comparison and reruns industrial one-image inference. The full industrial test metrics shown there are saved benchmark results on all 478 images. The original and improved results are distinguished. The embedded FP16 ONNX export is for the inference demonstration; the published FP32 export reproduces the full benchmark.
 
 ## Reproduce training
 
