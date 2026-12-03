@@ -15,3 +15,8 @@ training/runs/
 training/reference-assisted/reference-data/
 training/reference-assisted/PKU-PCB.zip
 training/reference-assisted/new-run/
+
+# PCB-IND raw images and generated training runs stay local.
+training/industrial/dataset/
+training/industrial/*.zip
+training/industrial/runs/

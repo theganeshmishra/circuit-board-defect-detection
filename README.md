@@ -82,6 +82,10 @@ python train.py --device cpu --evaluate runs/train/weights/best.pt
 
 DeepPCB contains prepared images and artificial defects. New cameras, physical defects and unseen board designs require additional evaluation.
 
+### Prepared industrial data
+
+**PCB-IND v4 adds a separate 4,789-image dataset**, using its official 3,833 training / 478 validation / 478 test split. All images are 300 × 300 industrial AOI crops. The eight-class labels, image checks and one excluded zero-height box are documented in [the preparation notes](training/industrial/). Raw images are downloaded locally by [the preparation script](training/prepare_industrial_data.py); they are not stored in Git. This dataset has been prepared and checked, **not yet trained or evaluated**, so it adds no new accuracy claim. [Source and CC BY 4.0 licence](https://doi.org/10.5281/zenodo.19723114).
+
 The published comparison checkpoint is credited to PCB-Prune-YOLO. Its pinned model card declares MIT. Local training initialized from general COCO weights. Ultralytics source uses AGPL-3.0 and offers enterprise licensing. Consult the upstream sources for their respective terms.
 
 ## Additional training with PKU PCB images

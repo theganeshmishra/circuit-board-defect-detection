@@ -1,0 +1,81 @@
+{
+  "dataset": "PCB-IND",
+  "version": "v4",
+  "status": "prepared; no training or new accuracy claimed",
+  "source": "https://doi.org/10.5281/zenodo.19723114",
+  "download_url": "https://zenodo.org/api/records/19723114/files/PCB-IND_v4.zip/content",
+  "paper": "https://doi.org/10.1038/s41597-026-07684-4",
+  "license": "CC-BY-4.0",
+  "archive_md5": "1325f8dffeb73bef4db34fbd22b31ec5",
+  "images": 4789,
+  "unique_decoded_images": 4789,
+  "official_split": {
+    "train": 3833,
+    "val": 478,
+    "test": 478
+  },
+  "image_shapes": {
+    "300x300x3": 4789
+  },
+  "classes": {
+    "0": "mouse_bite",
+    "1": "missing_copper",
+    "2": "scratch",
+    "3": "spurious_copper",
+    "4": "copper_burr",
+    "5": "stain",
+    "6": "short",
+    "7": "open"
+  },
+  "valid_boxes_by_split_and_class": {
+    "train": {
+      "mouse_bite": 654,
+      "missing_copper": 1364,
+      "scratch": 280,
+      "spurious_copper": 576,
+      "copper_burr": 1023,
+      "stain": 493,
+      "short": 255,
+      "open": 101
+    },
+    "val": {
+      "mouse_bite": 99,
+      "missing_copper": 218,
+      "scratch": 91,
+      "spurious_copper": 41,
+      "copper_burr": 75,
+      "stain": 39,
+      "short": 58,
+      "open": 17
+    },
+    "test": {
+      "mouse_bite": 91,
+      "missing_copper": 132,
+      "scratch": 92,
+      "spurious_copper": 43,
+      "copper_burr": 76,
+      "stain": 52,
+      "short": 47,
+      "open": 14
+    }
+  },
+  "valid_boxes": 5931,
+  "excluded_annotations": [
+    {
+      "file": "YOLO/labels/val/5799_t_038.txt",
+      "line_number": 5,
+      "label": "1 0.871162 0.000000 0.257676 0.000000",
+      "reason": "zero box width or height"
+    }
+  ],
+  "exact_duplicate_groups": [],
+  "cross_split_filename_prefixes": {},
+  "filename_prefix_count": 1069,
+  "limitations": [
+    "Images are 300x300 AOI region crops, not distinct full boards.",
+    "Filename prefixes are proxies; board independence is not established.",
+    "Exact-pixel checking does not rule out near duplicates.",
+    "Eight native classes differ from the previous six-class model.",
+    "No matching normal references are supplied for the reference-assisted pipeline."
+  ]
+}
