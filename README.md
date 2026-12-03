@@ -9,6 +9,8 @@ Submit these two files.
 - [Project report](Circuit%20Board%20Defect%20Detection%20Report.docx)
 - [Jupyter notebook](Circuit%20Board%20Defect%20Detection.ipynb)
 
+The cleaned notebook includes short explanations at each stage and five knowledge-check questions with answers. Repeated experiment descriptions have been consolidated, and saved progress chatter has been removed. The 11 working code cells, embedded model and result figures are preserved.
+
 The notebook embeds its comparison model and local training history. It downloads DeepPCB on the first run and restores the embedded model automatically. The Word report covers the methods, research, limitations and ethics.
 
 ## Run the notebook
