@@ -1,7 +1,7 @@
 {
   "dataset": "PCB-IND",
   "version": "v4",
-  "status": "prepared; no training or new accuracy claimed",
+  "status": "prepared and locally trained; see result.json for held-out evaluation",
   "source": "https://doi.org/10.5281/zenodo.19723114",
   "download_url": "https://zenodo.org/api/records/19723114/files/PCB-IND_v4.zip/content",
   "paper": "https://doi.org/10.1038/s41597-026-07684-4",

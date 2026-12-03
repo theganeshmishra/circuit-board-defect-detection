@@ -1,0 +1,58 @@
+{
+  "notebook_runtime_checks": {
+    "py39": {
+      "all_code_cells": 13,
+      "execution_counts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "errors": 0
+    },
+    "py312": {
+      "all_code_cells": 13,
+      "execution_counts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "errors": 0
+    }
+  },
+  "original_11_cells_preserved": true,
+  "original_report_media_preserved": true,
+  "submission_main_files": 2,
+  "unique_industrial_images": 4789,
+  "test_images": 478,
+  "test_boxes": 547,
+  "checkpoint_hash_matches": true,
+  "onnx_hash_matches": true,
+  "note": "Local Python kernels tested; the Google Colab interface itself was not tested.",
+  "report_review": {
+    "pages": 21,
+    "inline_images_including_logo": 8,
+    "tables": 8,
+    "references": 12,
+    "visual_review": "Nine changed pages inspected; twelve other pages pixel-identical to the previously reviewed report."
+  }
+}

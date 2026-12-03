@@ -6,6 +6,7 @@ __pycache__/
 DeepPCB-data.zip
 *.download
 DeepPCB-YOLOv8n.onnx
+PCB-IND-YOLOv8n.onnx
 training/dataset/
 training/yolov8n.pt
 # New runs are local. The recorded experiment is already tracked.

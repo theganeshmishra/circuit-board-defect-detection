@@ -1,0 +1,123 @@
+{
+  "dataset": "PCB-IND v4",
+  "source": "https://doi.org/10.5281/zenodo.19723114",
+  "model": "YOLOv8n, eight-class detection",
+  "initialization": "general COCO weights; interrupted after epoch 2 and resumed locally",
+  "checkpoint_sha256": "aefa50609fe54c62338b2b175fd86362fa9314b013be226ea2954980bc0c4f76",
+  "checkpoint": "best.pt",
+  "official_split": {
+    "train": 3833,
+    "val": 478,
+    "test": 478
+  },
+  "epochs_completed": 40,
+  "selected_epoch": 40,
+  "selection": "maximum validation mAP50-95",
+  "validation_mAP50": 0.82592,
+  "validation_mAP50_95": 0.58168,
+  "test_protocol": "class-aware detection; official test held out from training and selection",
+  "precision": 0.7405455057062694,
+  "recall": 0.6799694944754288,
+  "mAP50": 0.7277331512491847,
+  "mAP50_95": 0.5195921694549746,
+  "per_class": [
+    {
+      "id": 0,
+      "name": "mouse_bite",
+      "test_boxes": 91,
+      "precision": 0.8828072387686726,
+      "recall": 0.6043956043956044,
+      "AP50": 0.7487450475853327,
+      "AP50_95": 0.4787861329690948
+    },
+    {
+      "id": 1,
+      "name": "missing_copper",
+      "test_boxes": 132,
+      "precision": 0.8259647552161636,
+      "recall": 0.8269556134963665,
+      "AP50": 0.8951739815567468,
+      "AP50_95": 0.7315363807445677
+    },
+    {
+      "id": 2,
+      "name": "scratch",
+      "test_boxes": 92,
+      "precision": 0.8971936147528156,
+      "recall": 0.7588924595182204,
+      "AP50": 0.8909970186620378,
+      "AP50_95": 0.667409021026931
+    },
+    {
+      "id": 3,
+      "name": "spurious_copper",
+      "test_boxes": 43,
+      "precision": 0.5710364288788065,
+      "recall": 0.6976744186046512,
+      "AP50": 0.6492249382150075,
+      "AP50_95": 0.5154606347839058
+    },
+    {
+      "id": 4,
+      "name": "copper_burr",
+      "test_boxes": 76,
+      "precision": 0.8418115857872477,
+      "recall": 0.8552631578947368,
+      "AP50": 0.9007943872383546,
+      "AP50_95": 0.6051364981879924
+    },
+    {
+      "id": 5,
+      "name": "stain",
+      "test_boxes": 52,
+      "precision": 0.5393058564703943,
+      "recall": 0.4807692307692308,
+      "AP50": 0.5527767719944979,
+      "AP50_95": 0.3686642417989979
+    },
+    {
+      "id": 6,
+      "name": "short",
+      "test_boxes": 47,
+      "precision": 0.7473876435851843,
+      "recall": 0.7872340425531915,
+      "AP50": 0.8008021875485182,
+      "AP50_95": 0.5491193584090092
+    },
+    {
+      "id": 7,
+      "name": "open",
+      "test_boxes": 14,
+      "precision": 0.6188569221908711,
+      "recall": 0.42857142857142855,
+      "AP50": 0.3833508771929825,
+      "AP50_95": 0.24062508771929822
+    }
+  ],
+  "input_size": 320,
+  "training_arguments": "args.yaml",
+  "test_output": "evaluation/",
+  "wall_seconds": 37099.59,
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.15.0",
+    "ultralytics": "8.4.215",
+    "device": "mps"
+  },
+  "limitations": [
+    "AOI crops do not establish full-board inspection accuracy.",
+    "Only 14 open-defect test boxes are present.",
+    "Different classes and datasets prevent direct comparison with prior F1 scores."
+  ],
+  "resume_checkpoint_sha256": "86409e011d38a53088c7f8aeb4d174c519b096e53a70fe5b979324dc12c76d25",
+  "initial_checkpoint_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "onnx_demo": {
+    "file": "model.onnx",
+    "sha256": "50cbe847e934acf6d7acb44ecfdf4298698efa33ca59b1c4bc0709271ba2fe53",
+    "precision": "FP16 weights, FP32 input/output",
+    "validation_images_checked": 16,
+    "maximum_raw_score_drift": 0.003697603940963745,
+    "maximum_raw_coordinate_drift_pixels_at_320": 1.4267196655273438,
+    "purpose": "OpenCV inference demonstration; reported mAP is from the original PyTorch checkpoint"
+  }
+}

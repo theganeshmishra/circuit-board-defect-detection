@@ -1,6 +1,6 @@
-# PCB-IND v4: prepared industrial dataset
+# PCB-IND v4 local training and evaluation
 
-This additional dataset contains **4,789 unique 300 × 300 image patches**, within the requested 4,000–5,000 range. These are regions captured by an industrial automated optical inspection system, rather than 4,789 distinct full circuit boards. The larger DsPCBSD+ dataset is excluded.
+This additional dataset contains **4,789 unique 300 × 300 image patches**. These are regions captured by an industrial automated optical inspection system, rather than 4,789 distinct full circuit boards.
 
 | Official split | Images | Valid defect boxes |
 |---|---:|---:|
@@ -31,11 +31,48 @@ All 4,789 images decoded successfully. No exact decoded-image duplicates or file
 
 One invalid zero-height box was excluded from `val/5799_t_038.txt`. That image and its four valid boxes were retained. The excluded row is absent from the release's corresponding COCO annotations, too. [data_summary.json](data_summary.json) records the exact excluded YOLO row and the per-class counts. All other YOLO annotations are preserved.
 
-## Training status and limits
+## Completed local training
 
-**Prepared and checked; not yet trained or evaluated.** Existing DeepPCB and PKU scores are unchanged and do not describe PCB-IND. A separate eight-class detector needs training, checkpoint selection using validation only, and one final held-out test evaluation. No 90% result is claimed.
+YOLOv8n completed **40 epochs**, initialized from general COCO weights. Training was interrupted after two epochs and resumed. Validation mAP@0.50–0.95 selected **epoch 40**. Test was not used for training or checkpoint selection.
 
-The original reference-assisted pipeline also requires matching normal images, which this release does not supply. AOI crops can place defects near the centre; results on these crops would not establish full-board inspection performance. Open defects have only 101 training boxes and 14 test boxes, so class-specific uncertainty matters.
+| Official test measure | Result |
+|---|---:|
+| Precision | 74.05% |
+| Recall | 68.00% |
+| mAP@0.50 | 72.77% |
+| mAP@0.50–0.95 | 51.96% |
+
+Full class results and environment versions are in [result.json](result.json). [results.csv](results.csv), [args.yaml](args.yaml) and [training-summary.log](training-summary.log) preserve the run. [best.pt](best.pt) is the selected original checkpoint; [model.onnx](model.onnx) is a ready-to-use OpenCV export. Its numerical agreement was checked on 16 validation images, with details in `result.json`. Reported mAP is from the original checkpoint, rather than a recomputation by the notebook demo.
+
+To reproduce training from the repository root, after preparation:
+
+```sh
+python -m pip install -r training/requirements.txt
+PYTORCH_ENABLE_MPS_FALLBACK=1 python training/train_industrial.py --device mps
+```
+
+Use `--device cpu` on a CPU machine. An interrupted run can be resumed using `--resume path/to/last.pt` together with its data configuration (`--data path/to/data.yaml`). The saved checkpoint retains the planned epoch count and optimizer state.
+
+To recompute all official test metrics from the saved checkpoint, after preparing the dataset:
+
+```sh
+python training/industrial/evaluate.py --device mps
+```
+
+Optional ONNX re-export (unnecessary for Run All): install `training/industrial/export-requirements.txt`, then run `training/industrial/export_onnx.py`.
+
+Run the exported model on a 300 × 300 colour crop without PyTorch:
+
+```sh
+python training/industrial/predict_onnx.py /path/to/image.jpg --output prediction.png
+python -m unittest discover -s training/industrial -p 'test_*.py'
+```
+
+The notebook embeds this export and a credited example, so it works as a single executable file. [validation-history.png](validation-history.png) plots validation only. [example_selection.json](example_selection.json) records the first-filename selection rule for illustrated test cases, without selecting for prediction success.
+
+## Limits
+
+The eight native classes differ from our DeepPCB detector. Scores must be reported separately from earlier datasets and localization F1. These crops do not include normal reference templates, so the original reference-assisted pipeline cannot be applied directly. AOI crops can place defects near their centres; crop-level detection does not establish full-board search performance. Open defects have just 101 training and 14 test boxes. No claim of 90% performance across all datasets is made.
 
 ## Attribution
 

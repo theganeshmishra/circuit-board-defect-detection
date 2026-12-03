@@ -1,0 +1,13 @@
+{
+  "rule": "first test filename with an annotation of each class, chosen without checking prediction success",
+  "examples": {
+    "mouse_bite": "5831_b_001.jpg",
+    "missing_copper": "5810_t_007.jpg",
+    "scratch": "5910_b_032.jpg",
+    "spurious_copper": "6103_b_012.jpg",
+    "copper_burr": "5934_b_030.jpg",
+    "stain": "5831_b_001.jpg",
+    "short": "6108_t_011.jpg",
+    "open": "5831_b_015.jpg"
+  }
+}
