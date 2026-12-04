@@ -1,0 +1,15 @@
+{
+  "context": "The 15-epoch follow-up did not pass the two-metric validation rule: horizontal fusion at resize 416 improved validation mAP50, while mAP50-95 declined. This is a subsequent exploratory validation comparison.",
+  "candidate": "Equal-weight fusion of four independent predictions: original checkpoint at resize 320, identity and horizontal flip; fine-tuned epoch-13 checkpoint at resize 416, identity and horizontal flip.",
+  "settings": "Existing per-view NMS, inverse transforms, fusion IoU 0.55 and final class-aware NMS are unchanged. No ensemble weight or threshold search.",
+  "selection": "Require strict improvement in both published validation measures before one reused-test evaluation.",
+  "published_validation": {
+    "mAP50": 0.8387216603554553,
+    "mAP50_95": 0.5927686481160954
+  },
+  "test_evaluated": false,
+  "follow_up_horizontal_validation": {
+    "mAP50": 0.849654703544823,
+    "mAP50_95": 0.5906303942923292
+  }
+}

@@ -1,0 +1,18 @@
+15-epoch follow-up; initial checkpoint, settings and environment are in result.json and args.yaml.
+Elapsed wall time includes laptop inactivity intervals.
+EPOCH_STATUS {"epoch": 1, "planned_epochs": 15, "validation_mAP50": 0.78595, "validation_mAP50_95": 0.51151, "seconds": 195.9, "test_evaluated": false}
+EPOCH_STATUS {"epoch": 2, "planned_epochs": 15, "validation_mAP50": 0.79353, "validation_mAP50_95": 0.5436, "seconds": 352.2, "test_evaluated": false}
+EPOCH_STATUS {"epoch": 3, "planned_epochs": 15, "validation_mAP50": 0.80365, "validation_mAP50_95": 0.55017, "seconds": 499.5, "test_evaluated": false}
+EPOCH_STATUS {"epoch": 4, "planned_epochs": 15, "validation_mAP50": 0.80955, "validation_mAP50_95": 0.56377, "seconds": 673.6, "test_evaluated": false}
+EPOCH_STATUS {"epoch": 5, "planned_epochs": 15, "validation_mAP50": 0.81298, "validation_mAP50_95": 0.55447, "seconds": 848.9, "test_evaluated": false}
+EPOCH_STATUS {"epoch": 6, "planned_epochs": 15, "validation_mAP50": 0.81183, "validation_mAP50_95": 0.56826, "seconds": 1027.1, "test_evaluated": false}
+EPOCH_STATUS {"epoch": 7, "planned_epochs": 15, "validation_mAP50": 0.81812, "validation_mAP50_95": 0.56675, "seconds": 1211.0, "test_evaluated": false}
+EPOCH_STATUS {"epoch": 8, "planned_epochs": 15, "validation_mAP50": 0.80892, "validation_mAP50_95": 0.55956, "seconds": 1382.9, "test_evaluated": false}
+EPOCH_STATUS {"epoch": 9, "planned_epochs": 15, "validation_mAP50": 0.81978, "validation_mAP50_95": 0.57117, "seconds": 1565.6, "test_evaluated": false}
+EPOCH_STATUS {"epoch": 10, "planned_epochs": 15, "validation_mAP50": 0.82304, "validation_mAP50_95": 0.57321, "seconds": 2331.9, "test_evaluated": false}
+EPOCH_STATUS {"epoch": 11, "planned_epochs": 15, "validation_mAP50": 0.8248, "validation_mAP50_95": 0.57414, "seconds": 3426.8, "test_evaluated": false}
+EPOCH_STATUS {"epoch": 12, "planned_epochs": 15, "validation_mAP50": 0.82345, "validation_mAP50_95": 0.57946, "seconds": 8311.3, "test_evaluated": false}
+EPOCH_STATUS {"epoch": 13, "planned_epochs": 15, "validation_mAP50": 0.8279, "validation_mAP50_95": 0.58048, "seconds": 10882.0, "test_evaluated": false}
+EPOCH_STATUS {"epoch": 14, "planned_epochs": 15, "validation_mAP50": 0.82899, "validation_mAP50_95": 0.57665, "seconds": 14849.4, "test_evaluated": false}
+EPOCH_STATUS {"epoch": 15, "planned_epochs": 15, "validation_mAP50": 0.82689, "validation_mAP50_95": 0.5786, "seconds": 14963.4, "test_evaluated": false}
+EPOCH_STATUS {"epoch": 15, "planned_epochs": 15, "validation_mAP50": 0.82689, "validation_mAP50_95": 0.5786, "seconds": 14971.9, "test_evaluated": false}

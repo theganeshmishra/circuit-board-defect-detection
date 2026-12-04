@@ -7,6 +7,7 @@ DeepPCB-data.zip
 *.download
 DeepPCB-YOLOv8n.onnx
 PCB-IND-YOLOv8n.onnx
+PCB-IND-Refined.onnx
 training/dataset/
 training/yolov8n.pt
 # New runs are local. The recorded experiment is already tracked.
@@ -24,3 +25,4 @@ training/industrial/runs/
 training/industrial/refinement/cache/
 training/industrial/refinement-two-view/cache/
 training/industrial/multiview/runs/
+training/industrial/fine-tune/runs/

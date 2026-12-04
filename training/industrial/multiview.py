@@ -32,20 +32,23 @@ def inverse_boxes(boxes, view):
     return np.concatenate((points.min(1), points.max(1)), axis=1)
 
 
-def view_candidates(image, network, view):
+def view_candidates(image, network, view, resize=320):
     if image is None or image.shape != (300, 300, 3):
         raise ValueError('Expected a 300 x 300 colour PCB-IND crop.')
+    if resize <= 0 or resize % 32:
+        raise ValueError('The detector resize must be a positive multiple of 32.')
     image = transform(image, view)
-    padded = cv.copyMakeBorder(cv.resize(image, (320, 320)), 16, 16, 16, 16,
+    canvas = resize+32
+    padded = cv.copyMakeBorder(cv.resize(image, (resize, resize)), 16, 16, 16, 16,
                               cv.BORDER_CONSTANT, value=(114, 114, 114))
-    network.setInput(cv.dnn.blobFromImage(padded, 1/255., (352, 352), swapRB=True))
+    network.setInput(cv.dnn.blobFromImage(padded, 1/255., (canvas, canvas), swapRB=True))
     raw = network.forward()[0].T
-    if raw.shape[1] != 12: raise ValueError('Expected the eight-class 352-input detector.')
+    if raw.shape[1] != 12: raise ValueError('Expected an eight-class detector exported for this canvas size.')
     scores = raw[:, 4:]
     accepted = scores.max(1) > .001
     raw, scores = raw[accepted], scores[accepted]
     if not len(raw): return np.empty((0, 4), np.float32), np.empty((0, 8), np.float32)
-    boxes = (np.column_stack((raw[:, :2]-raw[:, 2:4]/2, raw[:, :2]+raw[:, 2:4]/2))-16)*300/320
+    boxes = (np.column_stack((raw[:, :2]-raw[:, 2:4]/2, raw[:, :2]+raw[:, 2:4]/2))-16)*300/resize
     xywh = np.column_stack((boxes[:, :2], boxes[:, 2:]-boxes[:, :2]))
     keep = np.asarray(cv.dnn.NMSBoxes(xywh.tolist(), scores.max(1).tolist(), .001, .7), int).reshape(-1)
     keep = keep[np.argsort(-scores[keep].max(1), kind='stable')][:300]
@@ -92,9 +95,20 @@ def final_detections(boxes, scores, confidence=.25):
     return result[result[:, 4] >= confidence]
 
 
-def predict_multiview(image, network, protocol='horizontal', confidence=.25):
-    candidates = [view_candidates(image, network, view) for view in PROTOCOLS[protocol]]
+def predict_multiview(image, network, protocol='horizontal', confidence=.25, resize=320):
+    candidates = [view_candidates(image, network, view, resize=resize) for view in PROTOCOLS[protocol]]
     return final_detections(*fuse(candidates), confidence=confidence)
+
+
+def ensemble_candidates(image, networks):
+    """Combine equal-weight identity and horizontal views from each detector."""
+    if not networks: raise ValueError('At least one detector is required.')
+    return fuse([view_candidates(image, net, view, resize=resize)
+                 for net, resize in networks for view in ['identity', 'lr']])
+
+
+def predict_ensemble(image, networks, confidence=.25):
+    return final_detections(*ensemble_candidates(image, networks), confidence=confidence)
 
 
 if __name__ == '__main__':
@@ -105,9 +119,12 @@ if __name__ == '__main__':
     parser.add_argument('image', type=Path)
     parser.add_argument('--model', type=Path, default=Path(__file__).parent/'multiview/model.onnx')
     parser.add_argument('--output', type=Path, default=Path('prediction.png'))
+    parser.add_argument('--resize', type=int, default=320, help='Must match the exported model: canvas is resize+32.')
+    parser.add_argument('--protocol', choices=list(PROTOCOLS), default='horizontal')
     args = parser.parse_args(); cv.setNumThreads(2)
     image = cv.imread(str(args.image))
-    predictions = predict_multiview(image, cv.dnn.readNetFromONNX(str(args.model)))
+    predictions = predict_multiview(image, cv.dnn.readNetFromONNX(str(args.model)),
+                                    protocol=args.protocol, resize=args.resize)
     if not cv.imwrite(str(args.output), draw_predictions(image, predictions)):
         raise OSError('Could not save '+str(args.output))
     print(predictions)

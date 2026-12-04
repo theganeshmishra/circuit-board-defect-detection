@@ -33,6 +33,9 @@ One invalid zero-height box was excluded from `val/5799_t_038.txt`. That image a
 
 ## Improved inference code
 
+The latest [two-checkpoint ensemble](fine-tune/) reaches **75.53% test mAP@0.50 and 54.50% mAP@0.50–0.95** on the reused benchmark. It combines the original detector with a validation-selected 15-epoch follow-up. The notebook demonstrates this version; the report remains the original baseline study.
+
+
 The [multiview implementation](multiview/) improves the reused industrial benchmark from **72.77% to 74.22% mAP@0.50**, using the same checkpoint. It runs original and horizontally flipped views, reverses the image transformation and merges matching predictions. Validation selected this method before testing. The original single-view training evidence below remains the baseline. The report describes that earlier study.
 
 ## Completed local training
@@ -72,7 +75,7 @@ python training/industrial/predict_onnx.py /path/to/image.jpg --output predictio
 python -m unittest discover -s training/industrial -p 'test_*.py'
 ```
 
-The notebook embeds this export and a credited example, so it works as a single executable file. [validation-history.png](validation-history.png) plots validation only. [example_selection.json](example_selection.json) records the first-filename selection rule for illustrated test cases, without selecting for prediction success.
+The notebook embeds the latest ensemble exports and a credited example, so it works as a single executable file. [validation-history.png](validation-history.png) plots validation only. [example_selection.json](example_selection.json) records the first-filename selection rule for illustrated test cases, without selecting for prediction success.
 
 ## Limits
 

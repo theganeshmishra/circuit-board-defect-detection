@@ -1,0 +1,35 @@
+{
+  "purpose": "Validation-only follow-up to the published horizontal-flip detector; preserve the published version unless both validation measures improve.",
+  "training": {
+    "initial_checkpoint_sha256": "aefa50609fe54c62338b2b175fd86362fa9314b013be226ea2954980bc0c4f76",
+    "epochs": 15,
+    "early_stopping_patience": 6,
+    "resize": 416,
+    "batch": 16,
+    "seed": 42,
+    "class_balance_power": 0.5,
+    "checkpoint_selection": "maximum validation mAP50-95 at training resize"
+  },
+  "inference_comparison": {
+    "resizes": [
+      320,
+      416
+    ],
+    "canvas": "resize plus 32, with a 16-pixel border on every side",
+    "protocols": [
+      "identity",
+      "horizontal",
+      "flips",
+      "rotations",
+      "dihedral"
+    ],
+    "selection": "Among candidates strictly exceeding both published validation metrics, choose maximum validation mAP50-95. Otherwise retain the published model."
+  },
+  "published_validation": {
+    "mAP50": 0.8387216603554553,
+    "mAP50_95": 0.5927686481160954
+  },
+  "evaluation_policy": "Only evaluate the test split if a candidate satisfies the validation rule. This test set was already examined for the published results; any later evaluation is a reused benchmark comparison.",
+  "test_evaluated": false,
+  "recording_context": "Training was already in progress (eight completed epochs). The 416-input baseline control and an epoch-six checkpoint at 320 inference had been inspected on validation only. The final checkpoint/protocol comparison had not been run."
+}

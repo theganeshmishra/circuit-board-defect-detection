@@ -1,0 +1,9 @@
+{
+  "checkpoint": "original 40-epoch group checkpoint",
+  "training_input_size": 320,
+  "validation_resize": 416,
+  "validation_canvas": 448,
+  "test_evaluated": false,
+  "mAP50": 0.7859245166520953,
+  "mAP50_95": 0.47563997623595056
+}

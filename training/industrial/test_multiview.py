@@ -1,7 +1,7 @@
 """Geometry and fusion tests requiring only OpenCV and NumPy."""
 import unittest
 import numpy as np
-from multiview import PROTOCOLS, final_detections, fuse, inverse_boxes, transform, view_candidates
+from multiview import PROTOCOLS, final_detections, fuse, inverse_boxes, transform, view_candidates, predict_ensemble
 
 
 class MultiviewTests(unittest.TestCase):
@@ -44,6 +44,43 @@ class MultiviewTests(unittest.TestCase):
         np.testing.assert_allclose(network.blob[0, :, 0, 0], np.repeat(114/255., 3), rtol=1e-6)
         np.testing.assert_allclose(network.blob[0, :, 100, 100], np.array([30, 20, 10])/255., rtol=1e-6)
         np.testing.assert_allclose(boxes, [[135, 135, 165, 165]])
+
+    def test_higher_resolution_uses_the_same_original_image_coordinates(self):
+        class Network:
+            def setInput(self, blob): self.blob = blob
+            def forward(self):
+                values = np.zeros((1, 12, 1), np.float32)
+                values[0, :4, 0] = [224, 224, 41.6, 41.6]
+                values[0, 4, 0] = .9
+                return values
+        image = np.zeros((300, 300, 3), np.uint8)
+        network = Network(); boxes, _ = view_candidates(image, network, 'identity', resize=416)
+        self.assertEqual(network.blob.shape, (1, 3, 448, 448))
+        np.testing.assert_allclose(boxes, [[135, 135, 165, 165]], atol=1e-4)
+        with self.assertRaises(ValueError):
+            view_candidates(image, network, 'identity', resize=410)
+
+
+    def test_ensemble_combines_different_resolutions_in_original_coordinates(self):
+        class Network:
+            def __init__(self, resize, left, confidence):
+                self.resize, self.left, self.confidence, self.calls = resize, left, confidence, 0
+            def setInput(self, blob):
+                self.asserted_canvas = blob.shape[-1]
+            def forward(self):
+                left = self.left if self.calls % 2 == 0 else 300-self.left-40
+                self.calls += 1
+                values = np.zeros((1, 12, 1), np.float32)
+                values[0, :4, 0] = [(left+20)*self.resize/300+16,
+                                        50*self.resize/300+16,
+                                        40*self.resize/300, 40*self.resize/300]
+                values[0, 4, 0] = self.confidence
+                return values
+        first, second = Network(320, 20, .8), Network(416, 22, .6)
+        prediction = predict_ensemble(np.zeros((300, 300, 3), np.uint8),
+                                      [(first, 320), (second, 416)])
+        np.testing.assert_allclose(prediction, [[20+6/7, 30, 60+6/7, 70, .7, 0]], atol=1e-4)
+        self.assertEqual((first.asserted_canvas, second.asserted_canvas), (352, 448))
 
 
 if __name__ == '__main__': unittest.main()

@@ -1,0 +1,167 @@
+{
+  "method": "Equal-weight fusion of original and fine-tuned horizontal views",
+  "resizes": [
+    320,
+    416
+  ],
+  "model_sha256": [
+    "ef4f1ef55a792759b84ded8e15184e31b4f5dbd0a4e636b45e57afe6f12e6e2a",
+    "8defaabfdc7eb23bfc3d23f16f893045e9460e30341a9afb74638c71937cfcca"
+  ],
+  "validation": {
+    "mAP50": 0.8590821996146544,
+    "mAP50_95": 0.6074813425814123,
+    "precision": 0.7951039657228722,
+    "recall": 0.8304007952738117,
+    "per_class": [
+      {
+        "id": 0,
+        "name": "mouse_bite",
+        "AP50": 0.8412518270977127,
+        "AP50_95": 0.570045974315997
+      },
+      {
+        "id": 1,
+        "name": "missing_copper",
+        "AP50": 0.9350719124221682,
+        "AP50_95": 0.814273295397283
+      },
+      {
+        "id": 2,
+        "name": "scratch",
+        "AP50": 0.9637311274462989,
+        "AP50_95": 0.8347548291386186
+      },
+      {
+        "id": 3,
+        "name": "spurious_copper",
+        "AP50": 0.7758860650098107,
+        "AP50_95": 0.5748636981704872
+      },
+      {
+        "id": 4,
+        "name": "copper_burr",
+        "AP50": 0.9379998405485062,
+        "AP50_95": 0.6241248658047339
+      },
+      {
+        "id": 5,
+        "name": "stain",
+        "AP50": 0.6850125566239357,
+        "AP50_95": 0.3938158807120575
+      },
+      {
+        "id": 6,
+        "name": "short",
+        "AP50": 0.8781533089237261,
+        "AP50_95": 0.5823061543313719
+      },
+      {
+        "id": 7,
+        "name": "open",
+        "AP50": 0.8555509588450764,
+        "AP50_95": 0.4656660427807487
+      }
+    ]
+  },
+  "test_evaluated": true,
+  "passes_validation_rule": true,
+  "test": {
+    "mAP50": 0.7553364873413033,
+    "mAP50_95": 0.5450095494918227,
+    "precision": 0.7228037160270824,
+    "recall": 0.7080758900070888,
+    "per_class": [
+      {
+        "id": 0,
+        "name": "mouse_bite",
+        "AP50": 0.795670122203292,
+        "AP50_95": 0.5353423465124681,
+        "test_boxes": 91
+      },
+      {
+        "id": 1,
+        "name": "missing_copper",
+        "AP50": 0.9096520008392915,
+        "AP50_95": 0.7634243794594247,
+        "test_boxes": 132
+      },
+      {
+        "id": 2,
+        "name": "scratch",
+        "AP50": 0.9372903867862791,
+        "AP50_95": 0.7110162943898113,
+        "test_boxes": 92
+      },
+      {
+        "id": 3,
+        "name": "spurious_copper",
+        "AP50": 0.6575548169543903,
+        "AP50_95": 0.5277337357675604,
+        "test_boxes": 43
+      },
+      {
+        "id": 4,
+        "name": "copper_burr",
+        "AP50": 0.9069632769713646,
+        "AP50_95": 0.6183854379177764,
+        "test_boxes": 76
+      },
+      {
+        "id": 5,
+        "name": "stain",
+        "AP50": 0.5804910969322684,
+        "AP50_95": 0.3686409330315478,
+        "test_boxes": 52
+      },
+      {
+        "id": 6,
+        "name": "short",
+        "AP50": 0.8119599866219528,
+        "AP50_95": 0.5559540302078174,
+        "test_boxes": 47
+      },
+      {
+        "id": 7,
+        "name": "open",
+        "AP50": 0.4431102114215873,
+        "AP50_95": 0.27957923864817513,
+        "test_boxes": 14
+      }
+    ]
+  },
+  "test_scope": "Same 478-image test split already examined for the baseline and horizontal model; not a fresh independent confirmation.",
+  "test_images": 478,
+  "test_boxes": 547,
+  "test_reused": true,
+  "initial_test_mAP50": 0.7277331512491847,
+  "previous_test_mAP50": 0.7421512633192846,
+  "previous_test_mAP50_95": 0.5299059168037821,
+  "checkpoint_sha256": [
+    "aefa50609fe54c62338b2b175fd86362fa9314b013be226ea2954980bc0c4f76",
+    "c11e0e112baa61240d2febe1eed655adbbe5f1ad965cf211c4dd79bb07f20918"
+  ],
+  "training": "Original 40-epoch checkpoint and 15-epoch class-balanced follow-up, selected follow-up epoch 13 using validation only.",
+  "demo": {
+    "original": {
+      "sha256": "29e508c10cc0c98bf8305a4d848841650e9b0d5759c61554cfe12bef34c08437",
+      "precision": "FP16 weights, FP32 input/output",
+      "validation_images_checked": 16,
+      "maximum_raw_score_drift": 0.003241121768951416,
+      "note": "Notebook demo uses FP16; full benchmark uses the published FP32 ONNX export."
+    },
+    "refined": {
+      "sha256": "6150c8fd7a4a097ae3904589bb4773e6765deaed64d20dc2e6aa6543cff67953",
+      "canvas": 448,
+      "resize": 416,
+      "precision": "FP16 weights, FP32 input/output; inference demonstration only",
+      "validation_images_checked": 16,
+      "views_per_image": 2,
+      "maximum_raw_class_score_difference": 0.004089564085006714,
+      "maximum_raw_box_coordinate_difference_canvas_pixels": 3.817535400390625,
+      "ensemble_display_label_multisets_identical": 16,
+      "benchmark": "Full benchmark uses the two published FP32 exports, not these smaller demo weights."
+    }
+  },
+  "selection": "A subsequent exploratory validation comparison. Both validation measures had to improve before the reused-test evaluation; no fusion-weight or threshold search."
+}

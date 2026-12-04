@@ -1,0 +1,83 @@
+{
+  "model": "YOLOv8n fine-tuned from the group PCB-IND checkpoint",
+  "initial_checkpoint_sha256": "aefa50609fe54c62338b2b175fd86362fa9314b013be226ea2954980bc0c4f76",
+  "checkpoint_sha256": "c11e0e112baa61240d2febe1eed655adbbe5f1ad965cf211c4dd79bb07f20918",
+  "checkpoint": "best.pt",
+  "train_validation_images": {
+    "train": 3833,
+    "val": 478
+  },
+  "epochs_completed": 15,
+  "selected_epoch": 13,
+  "training_input_size": 416,
+  "validation_canvas": 448,
+  "selection": "maximum validation mAP50-95; test not evaluated",
+  "class_balance": "inverse training-label frequency raised to power 0.5, normalized to mean one",
+  "validation": {
+    "mAP50": 0.8278348328863474,
+    "mAP50_95": 0.5806410956581568,
+    "precision": 0.7689211178549908,
+    "recall": 0.7771461079013211,
+    "per_class": [
+      {
+        "id": 0,
+        "name": "mouse_bite",
+        "AP50": 0.8303268305846012,
+        "AP50_95": 0.5630433539219315
+      },
+      {
+        "id": 1,
+        "name": "missing_copper",
+        "AP50": 0.9294772822485547,
+        "AP50_95": 0.7910945272121295
+      },
+      {
+        "id": 2,
+        "name": "scratch",
+        "AP50": 0.9496398008684718,
+        "AP50_95": 0.8076809149663813
+      },
+      {
+        "id": 3,
+        "name": "spurious_copper",
+        "AP50": 0.7520137872270235,
+        "AP50_95": 0.5397063927131478
+      },
+      {
+        "id": 4,
+        "name": "copper_burr",
+        "AP50": 0.9336192814032056,
+        "AP50_95": 0.5909449459571708
+      },
+      {
+        "id": 5,
+        "name": "stain",
+        "AP50": 0.5863110377386304,
+        "AP50_95": 0.35810234519977324
+      },
+      {
+        "id": 6,
+        "name": "short",
+        "AP50": 0.8601572426515974,
+        "AP50_95": 0.5607347292364
+      },
+      {
+        "id": 7,
+        "name": "open",
+        "AP50": 0.7811334003686946,
+        "AP50_95": 0.43382155605832085
+      }
+    ]
+  },
+  "test_evaluated": false,
+  "seconds": 14979.8,
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.15.0",
+    "ultralytics": "8.4.215",
+    "device": "mps"
+  },
+  "published_for": "Fine-tuned component of the validation-selected two-checkpoint ensemble.",
+  "evaluation_scope": "This file records standalone validation only. The later combined-model test is in ensemble-result.json.",
+  "ensemble_test_evaluated": true
+}

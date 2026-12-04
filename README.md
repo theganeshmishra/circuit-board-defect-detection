@@ -9,14 +9,14 @@ Faculty guide: **Dr Himanshu Patel**
 - [Project report](Circuit%20Board%20Defect%20Detection%20Report.docx)
 - [Jupyter notebook](Circuit%20Board%20Defect%20Detection.ipynb)
 
-The notebook contains short explanations, knowledge checks, embedded ONNX models and saved local training evidence. It runs the original OpenCV inspection comparison and our newly trained industrial model. Full neural-network training is reproduced separately using the scripts below.
+The notebook contains short explanations, knowledge checks, embedded ONNX models and saved local training evidence. It runs the original OpenCV inspection comparison and our validation-selected industrial ensemble. Full neural-network training is reproduced separately using the scripts below.
 
 ## Run the notebook
 
 - **VS Code:** install the Python and Jupyter extensions, select a Python 3.8+ kernel and choose **Run All**.
 - **Google Colab:** upload the `.ipynb` through **File → Upload notebook**, then **Runtime → Run all**. Alternatively, [open from GitHub](https://colab.research.google.com/github/theganeshmishra/circuit-board-defect-detection/blob/main/Circuit%20Board%20Defect%20Detection.ipynb), then **Runtime → Run all**. A private repository may require GitHub access.
 
-The first cell installs missing NumPy, OpenCV (`cv2`) and Matplotlib packages into the current kernel. Both models are embedded, so running the notebook needs no PyTorch, Ultralytics or ONNX conversion. Internet is required for missing libraries and the initial DeepPCB download (about 87 MiB). A CPU is sufficient; evaluation prints progress. Model files and the dataset archive are cached locally.
+The first cell installs missing NumPy, OpenCV (`cv2`) and Matplotlib packages into the current kernel. The models are embedded, so running the notebook needs no PyTorch, Ultralytics or ONNX conversion. Internet is required for missing libraries and the initial DeepPCB download (about 87 MiB). A CPU is sufficient; evaluation prints progress. Model files and the dataset archive are cached locally.
 
 Alternatively:
 
@@ -31,11 +31,11 @@ The updated notebook is checked from top to bottom on Python 3.9.6 and Python 3.
 
 ## Latest code improvement
 
-The validation-selected horizontal-flip method improved PCB-IND **test mAP@0.50 from 72.77% to 74.22%** and mAP@0.50–0.95 from 51.96% to 52.99%, on the same 478 test images. The checkpoint is unchanged. The code combines two views, maps boxes back into the original image and fuses matching regions. Both validation measures improved before the test evaluation was run.
+After 15 additional local training epochs, a validation-selected combination of our original and fine-tuned checkpoints improved PCB-IND **test mAP@0.50 from 74.22% to 75.53%** and mAP@0.50–0.95 from 52.99% to 54.50%. The original single-view result was 72.77% / 51.96%. The new code combines original and horizontally flipped views from both checkpoints, with predictions mapped into the same image coordinates before fusion.
 
-[Code, model and measured comparison](training/industrial/multiview/) include all five predefined validation protocols and the selected result. The official test set had already been examined for the baseline; this is a reused benchmark comparison, not a fresh independent confirmation. **The 90% target across all datasets remains unmet.**
+[Training history, checkpoints, models and all comparisons](training/industrial/fine-tune/) document the measured result. The fine-tuned checkpoint alone failed the two-metric validation rule; a subsequent fixed ensemble improved both validation measures before test evaluation. The official test set had already been examined for earlier versions. **This is a reused benchmark comparison, not fresh independent confirmation. The 90% target across all datasets remains unmet.**
 
-The notebook now demonstrates this improved inference code. The report retains the earlier baseline study.
+The notebook runs the new ensemble using embedded models and keeps the same 13 code cells. The report retains the earlier baseline study, following the request to focus on code.
 
 ## Measured results
 
@@ -56,11 +56,12 @@ The original OpenCV pipeline does not meet both 80% precision and recall targets
 | PKU, reference-assisted YOLOv8n | 100 | 87.11% | 46.15% |
 | PKU, validation-selected region classifier | 100 | 84.58% | See saved results |
 | PCB-IND, original eight-class YOLOv8n | 478 | 72.77% | 51.96% |
-| PCB-IND, validation-selected multiview code | 478 | 74.22% | 52.99% |
+| PCB-IND, validation-selected horizontal views | 478 | 74.22% | 52.99% |
+| PCB-IND, validation-selected two-checkpoint ensemble | 478 | 75.53% | 54.50% |
 
 mAP is a detection measure, not classification accuracy or the localization F1 above. These are different models, datasets and class sets. PKU models need matching normal templates; the industrial model uses a single AOI crop. **90% performance across all datasets has not been established.**
 
-The notebook recomputes the original 500-image comparison and reruns industrial one-image inference. The full industrial test metrics shown there are saved benchmark results on all 478 images. The original and improved results are distinguished. The embedded FP16 ONNX export is for the inference demonstration; the published FP32 export reproduces the full benchmark.
+The notebook recomputes the original 500-image comparison and reruns industrial one-image inference. The full industrial test metrics shown there are saved benchmark results on all 478 images. The original and improved results are distinguished. The embedded FP16 ONNX exports are for the inference demonstration; the published FP32 exports reproduce the full industrial benchmark.
 
 ## Reproduce training
 
@@ -89,6 +90,12 @@ PYTORCH_ENABLE_MPS_FALLBACK=1 python training/train_industrial.py --device mps
 ```
 
 The preparation script verifies the pinned archive checksum, extracts only the YOLO image copy, and keeps the official **3,833 train / 478 validation / 478 test** split. Training selects checkpoints on validation mAP@0.50–0.95, then evaluates test. Existing runs are preserved by incrementing output names. Raw images and new runs stay local.
+
+For the latest fine-tuning and ensemble, follow the [additional training and inference instructions](training/industrial/fine-tune/). The inference command is:
+
+```sh
+python training/industrial/ensemble.py /path/to/300-by-300-image.jpg --output prediction.png
+```
 
 [Industrial training evidence and detailed instructions](training/industrial/) include the selected checkpoint, ready-to-use ONNX model, arguments, epoch history, class results, test plots and data manifest. [PKU experiments](training/reference-assisted/) preserve the normal-template pipelines and their limitations. The earlier five-epoch [combined-source experiment](training/expanded/) remains documented separately.
 

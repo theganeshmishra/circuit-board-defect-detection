@@ -1,4 +1,6 @@
-# Improved PCB-IND inference code
+# Horizontal-view PCB-IND inference code
+
+This version remains reproducible. The later [two-checkpoint ensemble](../fine-tune/) improves the reused test benchmark to 75.53% mAP@0.50.
 
 The trained YOLOv8n checkpoint is frozen. Five predefined inference protocols were compared on the 478 validation images: identity, horizontal flip, horizontal/vertical flips, quarter-turn rotations and eight dihedral views. Horizontal flip was selected using validation mAP@0.50–0.95 and improved both validation measures.
 
@@ -27,7 +29,7 @@ To recreate the FP32 export from the saved checkpoint, install the parent traini
 python training/industrial/export_onnx.py --fp32 --size 352 --output training/industrial/multiview/model.onnx
 ```
 
-The notebook embeds a smaller FP16 export and runs one-image inference with the same code. Its numerical agreement was checked on 16 validation images; details are in `result.json`. Full benchmark values above use the FP32 export.
+The latest notebook combines a smaller FP16 copy of this export with the fine-tuned detector for one-image inference. Its numerical agreement was checked on 16 validation images; details are in `result.json`. Full benchmark values above use the FP32 export.
 
 ## Reproduce the benchmark
 
@@ -46,7 +48,7 @@ The second command compares protocols on validation only. Selection on test is r
 python -m unittest discover -s training/industrial -p 'test_*.py'
 ```
 
-Seven OpenCV-only checks cover transforms, box fusion, independent votes, class-aware suppression, padding and channel order. Three further training-metric checks run when the training dependencies are installed; they are skipped in an OpenCV-only environment. The custom metric implementation reproduced the original validator's validation results exactly before use.
+Nine OpenCV-only checks cover transforms, box fusion, independent votes, class-aware suppression, padding and channel order. Three further training-metric checks run when the training dependencies are installed; they are skipped in an OpenCV-only environment. The custom metric implementation reproduced the original validator's validation results exactly before use.
 
 A 20-epoch context-region classifier did not beat the validation baseline. A two-view close-up/context classifier was stopped after 14 completed epochs without a validation gain. Neither classifier was selected or tested. Their scripts and validation histories are retained under `refine_classifier.py`, `refinement/` and `refinement-two-view/` for transparency. Generated caches remain local. Augmented crops do not increase the count of 4,789 independent source images.
 
