@@ -1,0 +1,46 @@
+{
+  "py39": {
+    "executed_cells": 12,
+    "in_order": true,
+    "errors": 0,
+    "displayed_mAP50_percent": 95.97,
+    "displayed_mAP50_95_percent": 69.96
+  },
+  "py312": {
+    "executed_cells": 12,
+    "in_order": true,
+    "errors": 0,
+    "displayed_mAP50_percent": 95.97,
+    "displayed_mAP50_95_percent": 69.96
+  },
+  "dataset": "DeepPCB only",
+  "test_images": 500,
+  "test_boxes": 3140,
+  "classes": 6,
+  "model_precision": "FP32",
+  "model_sha256": "80faf5522cd9b80d4ec13f5ae51a92e1cfd9fdf380b95df93e95ea569c69199f",
+  "training_checkpoint_sha256": "0d8ab4f3eecec676c6171f33f61535c4bcc66a81c0b61b0256e47fb51d47f760",
+  "checkpoint_matches_original_local_training": true,
+  "training_epochs": 20,
+  "split": {
+    "train": 800,
+    "validation": 200,
+    "test": 500
+  },
+  "AP_formula_matches_ultralytics_on_full_prediction_set": true,
+  "unit_tests": {
+    "py39_passed": 4,
+    "py312_passed": 4
+  },
+  "notebook_sha256": "5060a5c808a512169971969ae24a9b3b3921443a0f8df320f400e323ae2020f0",
+  "notebook_bytes": 14393968,
+  "visible_code_lines": 320,
+  "previous_visible_code_lines": 378,
+  "original_visible_code_lines": 496,
+  "embedded_models": 1,
+  "notebook_copies_identical": true,
+  "report_unchanged": true,
+  "report_sha256": "d8b4aa48547c5aa41d80d49cc3d1c7dc32ea50232001a2dfa6b70c381471c2ac",
+  "test_reused": true,
+  "scope": "Both local kernels executed the full 500-image comparison and model evaluation. Colab and VS Code interfaces were not tested. The report retains the earlier broader study. Additional PCB-IND work was stopped and archived locally after the user selected DeepPCB."
+}

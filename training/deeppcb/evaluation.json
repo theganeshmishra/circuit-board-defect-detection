@@ -1,0 +1,62 @@
+{
+  "test_images": 500,
+  "test_boxes": 3140,
+  "mAP50": 0.9596555425650143,
+  "mAP50_95": 0.69962037004778,
+  "model_sha256": "80faf5522cd9b80d4ec13f5ae51a92e1cfd9fdf380b95df93e95ea569c69199f",
+  "test_reused": true,
+  "per_class": [
+    {
+      "id": 0,
+      "name": "open",
+      "test_boxes": 659,
+      "AP50": 0.9669804957327642,
+      "AP50_95": 0.6273535027027312
+    },
+    {
+      "id": 1,
+      "name": "short",
+      "test_boxes": 478,
+      "AP50": 0.8778481754211892,
+      "AP50_95": 0.5647919481225718
+    },
+    {
+      "id": 2,
+      "name": "mousebite",
+      "test_boxes": 586,
+      "AP50": 0.9740299909167471,
+      "AP50_95": 0.6930387528818078
+    },
+    {
+      "id": 3,
+      "name": "spur",
+      "test_boxes": 483,
+      "AP50": 0.9682676608263356,
+      "AP50_95": 0.6835742733923263
+    },
+    {
+      "id": 4,
+      "name": "copper",
+      "test_boxes": 464,
+      "AP50": 0.9862137178051124,
+      "AP50_95": 0.8488643543268004
+    },
+    {
+      "id": 5,
+      "name": "pin-hole",
+      "test_boxes": 470,
+      "AP50": 0.9845932146879368,
+      "AP50_95": 0.7800993888604426
+    }
+  ],
+  "AP_formula_matches_ultralytics": true,
+  "localization_IoU_0_33_confidence_0_25": {
+    "tp": 3040,
+    "fp": 482,
+    "fn": 100,
+    "precision": 0.8631459398069279,
+    "recall": 0.9681528662420382,
+    "f1": 0.9126388471930351
+  },
+  "protocol": "All six native classes, class-aware confidence-ordered one-to-one matching, 101-point interpolated AP; confidence floor .001, class-aware NMS IoU .7, maximum 300 detections/image. Standard validation border 16 pixels; FP32 OpenCV inference."
+}

@@ -1,22 +1,24 @@
 # Circuit Board Defect Detection with OpenCV
 
 **Ganesh Mishra · Lakshya Sharma · Sagar Patel**
+Guide: **Dr Himanshu Patel**
 
-Faculty guide: **Dr Himanshu Patel**
+The main project uses **one dataset: DeepPCB**. It compares a reference-based OpenCV inspection pipeline with **our own locally trained YOLOv8n model**, run through OpenCV DNN. This keeps the 30-mark submission focused on working code, computer-vision understanding and clear interpretation.
 
-## Submission files
+## Main files
 
-- [Project report](Circuit%20Board%20Defect%20Detection%20Report.docx)
 - [Jupyter notebook](Circuit%20Board%20Defect%20Detection.ipynb)
+- [Project report](Circuit%20Board%20Defect%20Detection%20Report.docx)
 
-The notebook contains short explanations, knowledge checks, embedded ONNX models and saved local training evidence. It runs the original OpenCV inspection comparison and our validation-selected industrial ensemble. Full neural-network training is reproduced separately using the scripts below.
+The report retains the earlier broader study; this update focuses the notebook and its code on DeepPCB.
 
-## Run the notebook
+The notebook is self-contained: it embeds our FP32 model and training history. **12 code cells**, **320 visible code lines**, approximately **13.7 MiB**. It recomputes the full official 500-image test, rather than displaying a cached neural-network score. No PyTorch or model conversion is required to run it.
 
-- **VS Code:** install the Python and Jupyter extensions, select a Python 3.8+ kernel and choose **Run All**.
-- **Google Colab:** upload the `.ipynb` through **File → Upload notebook**, then **Runtime → Run all**. Alternatively, [open from GitHub](https://colab.research.google.com/github/theganeshmishra/circuit-board-defect-detection/blob/main/Circuit%20Board%20Defect%20Detection.ipynb), then **Runtime → Run all**. A private repository may require GitHub access.
+## Run
 
-The first cell installs missing NumPy, OpenCV (`cv2`) and Matplotlib packages into the current kernel. The models are embedded, so running the notebook needs no PyTorch, Ultralytics or ONNX conversion. Internet is required for missing libraries and the initial DeepPCB download (about 87 MiB). A CPU is sufficient; evaluation prints progress. Model files and the dataset archive are cached locally.
+**VS Code:** install the Python and Jupyter extensions, open the notebook, select a Python kernel and choose **Run All**. **Colab:** upload the notebook and choose **Runtime → Run all**. The first cell installs missing NumPy, OpenCV and Matplotlib into the active kernel. Internet is needed for missing packages and the first pinned DeepPCB download (about 87 MiB); models are already embedded. A CPU is sufficient.
+
+These are notebook instructions; the Colab interface itself has not been tested. Local Python 3.9.6 and 3.12 checks are recorded with the release verification.
 
 Alternatively:
 
@@ -27,94 +29,50 @@ python -m pip install -r requirements.txt
 jupyter notebook
 ```
 
-The updated notebook is checked from top to bottom on Python 3.9.6 and Python 3.12, including the new OpenCV model demonstration. The notebook setup previously passed a clean environment check with no OpenCV, NumPy or Matplotlib installed. These are local kernel checks; the Google Colab interface itself has not been used for testing.
+## Data and measured results
 
-## Latest code improvement
+DeepPCB contains **1,500 original image pairs** and six defect classes. Our neural model used **800 training / 200 validation / 500 official test images**. The classical OpenCV settings were selected from the 1,000 development pairs; test images never select settings.
 
-A completed **60-epoch YOLOv8s trial** and validation-selected three-checkpoint horizontal ensemble improved PCB-IND **test mAP@0.50 from 75.53% to 76.15%** and mAP@0.50–0.95 from 54.50% to 55.58%. The original single-view result was 72.77% / 51.96%. The new profile combines our original nano detector, its fine-tuned follow-up and the larger model. Checkpoints and inference settings were selected on validation before this test evaluation.
+- Registered OpenCV baseline: **73.00% localization F1**, class-agnostic IoU ≥ 0.33.
+- Our model, refreshed OpenCV FP32 evaluation: **95.97% mAP50 / 69.96% mAP50–95**, on **all 500 test images / 3,140 boxes**, with all six classes included.
+- The notebook also computes our model's localization precision, recall and F1 using the same matching rule as the classical baseline.
 
-[Training evidence, models and all validation comparisons](training/industrial/larger/) preserve the full experiment. Separate [PKU inference trials](training/reference-assisted/tta/) reached **87.73% test mAP@0.50**, with slightly lower stricter mAP than its original model. Uniform PKU augmentation and box calibration failed to improve test performance; those results are retained, too.
+F1 and mAP measure different conditions. mAP50 is a detection measure, not image-classification accuracy. The original PyTorch test log recorded **95.90% / 69.91%**; the refreshed OpenCV backend/postprocessing gives slightly different values. The notebook recomputes its own values directly.
 
-**The 90% target across all datasets remains unmet.** These official test sets were already examined in previous experiments. The latest values are reused benchmark comparisons, not fresh independent confirmation. More capacity or better validation scores did not guarantee better test results.
-
-The notebook keeps **13 code cells**, with **378 visible code lines instead of 496 (24% shorter)**. Shared evaluation, model loading and suppression helpers replace repeated code. It implements only the selected horizontal ensemble; other experimental options remain in the training scripts. The original OpenCV threshold and area settings are frozen from development tuning, with [the tuning evidence preserved](training/opencv-settings.json), so Run All does not repeat that search.
-
-It embeds the required model files using lossless packing. It restores and checks their exact bytes before inference; running it requires no model conversion or PyTorch. The report remains the earlier baseline study, following the request to focus on code.
-
-## Measured results
-
-**Original DeepPCB localization comparison**, 500 test pairs, class-agnostic IoU ≥ 0.33:
-
-| Method | Precision | Recall | F1 |
-|---|---:|---:|---:|
-| Our registered OpenCV pipeline | 62.81% | 87.13% | 73.00% |
-| Published PCB-Prune-YOLO comparison | 90.95% | 97.26% | 94.00% |
-
-The original OpenCV pipeline does not meet both 80% precision and recall targets. The published comparison belongs to its credited authors.
-
-**Separate locally trained detectors**, class-aware held-out evaluation:
-
-| Source and detector | Test images | mAP@0.50 | mAP@0.50–0.95 |
-|---|---:|---:|---:|
-| DeepPCB, YOLOv8n, 20 epochs | 500 | 95.90% | 69.91% |
-| PKU, reference-assisted YOLOv8n | 100 | 87.11% | 46.15% |
-| PKU, class-adaptive augmentation alternative | 100 | 87.73% | 45.63% |
-| PKU, validation-selected region classifier | 100 | 84.58% | See saved results |
-| PCB-IND, original eight-class YOLOv8n | 478 | 72.77% | 51.96% |
-| PCB-IND, validation-selected horizontal views | 478 | 74.22% | 52.99% |
-| PCB-IND, previous two-checkpoint ensemble | 478 | 75.53% | 54.50% |
-| PCB-IND, selected three-checkpoint ensemble | 478 | 76.15% | 55.58% |
-
-mAP is a detection measure, not classification accuracy or the localization F1 above. These are different models, datasets and class sets. PKU models need matching normal templates; the industrial model uses a single AOI crop. **90% performance across all datasets has not been established.**
-
-The notebook recomputes the original 500-image comparison and reruns industrial one-image inference. The full industrial test metrics shown there are saved benchmark results on all 478 images. The original and improved results are distinguished. The embedded FP16 ONNX exports are for the inference demonstration; the published FP32 exports reproduce the full industrial benchmark.
+Our exact checkpoint is [best.pt](training/runs/train/weights/best.pt), with [20-epoch training history](training/runs/train/results.csv), [training log](training/training.log) and [original test plots](training/runs/official-test/). The checkpoint matches the original local training artifact byte for byte. The model is initialized from general COCO weights and trained by the group; it is not the published PCB-Prune checkpoint used in an earlier project version.
 
 ## Reproduce training
 
-Create a separate Python 3.12 training environment:
+Use a separate training environment with `training/requirements.txt`:
 
 ```sh
 python3.12 -m venv training/.venv
 source training/.venv/bin/activate
 python -m pip install -r training/requirements.txt
+python training/train.py --device mps --epochs 20
 ```
 
-Original DeepPCB experiment:
+Use `--device cpu` on other machines. Training creates the 800/200 development split with seed 42 and evaluates the selected checkpoint on the official 500-image test split. Full neural training is separate from **Run All**. Frozen OpenCV threshold/area tuning evidence remains in [opencv-settings.json](training/opencv-settings.json).
+
+To reproduce the refreshed OpenCV benchmark without PyTorch:
 
 ```sh
-cd training
-PYTORCH_ENABLE_MPS_FALLBACK=1 python train.py --device mps --epochs 20
+python training/evaluate_deeppcb.py
 ```
 
-The script creates an 800 training / 200 validation split from the 1,000 development pairs using seed 42, then evaluates on the 500 official test pairs. CPU machines can use `--device cpu`. [Original checkpoint, epoch history and test plots](training/runs/).
+The ready FP32 export is [model.onnx](training/deeppcb/model.onnx). Optional re-export uses `python training/export_deeppcb.py` in the separate training/export environment; running the notebook does not need export dependencies.
 
-For PCB-IND, from the repository root:
+## Scope and limitations
 
-```sh
-python training/prepare_industrial_data.py
-PYTORCH_ENABLE_MPS_FALLBACK=1 python training/train_industrial.py --device mps
-```
+DeepPCB uses artificial defects and limited capture conditions. These results do not establish factory readiness, performance on real production boards or accuracy on other datasets. The official test has been examined during earlier project work; this rerun checks reproducibility and is not fresh independent confirmation. Human review, accountability for missed defects, and board-layout privacy remain important.
 
-The preparation script verifies the pinned archive checksum, extracts only the YOLO image copy, and keeps the official **3,833 train / 478 validation / 478 test** split. Training selects checkpoints on validation mAP@0.50–0.95, then evaluates test. Existing runs are preserved by incrementing output names. Raw images and new runs stay local.
+Earlier PKU and PCB-IND studies remain under `training/reference-assisted/` and `training/industrial/` as historical extensions. They are **not part of the main notebook** and their results are not claimed for this model. The extra PCB-IND run was stopped when the group selected this simpler scope; its valid epoch-19 checkpoint and unfinished work are preserved locally outside the submission.
 
-For the latest larger-model trial and selected profile, follow the [training and inference instructions](training/industrial/larger/). The inference command is:
-
-```sh
-python training/industrial/configured_detector.py /path/to/300-by-300-image.jpg --output prediction.png
-```
-
-[Industrial training evidence and detailed instructions](training/industrial/) include the selected checkpoint, ready-to-use ONNX model, arguments, epoch history, class results, test plots and data manifest. [PKU experiments](training/reference-assisted/) preserve the normal-template pipelines and their limitations. The earlier five-epoch [combined-source experiment](training/expanded/) remains documented separately.
-
-## Sources and limitations
+## Sources
 
 - [DeepPCB paper](https://arxiv.org/abs/1902.06197) and [dataset](https://github.com/tangsanli5201/DeepPCB)
-- [PKU source](https://robotics.pkusz.edu.cn/resources/datasetENG/)
-- [PCB-IND v4, CC BY 4.0](https://doi.org/10.5281/zenodo.19723114) and [peer-reviewed descriptor](https://doi.org/10.1038/s41597-026-07684-4)
-- [Published comparison checkpoint and model card](https://huggingface.co/thangkt/PCB-Prune-YOLO-Baseline), [authors' code](https://github.com/pnthang04/PCB-Prune-YOLO)
-- [OpenCV](https://docs.opencv.org/4.x/), [Ultralytics](https://docs.ultralytics.com/models/yolov8/), [TorchVision MobileNetV3](https://docs.pytorch.org/vision/stable/models/mobilenetv3.html)
+- [OpenCV documentation](https://docs.opencv.org/4.x/)
+- [Ultralytics YOLOv8](https://docs.ultralytics.com/models/yolov8/) and [metrics reference](https://docs.ultralytics.com/reference/utils/metrics/)
+- [Szeliski's computer-vision textbook](https://szeliski.org/Book/)
 
-DeepPCB and PKU contain artificial defects. PCB-IND supplies real AOI regions, but the 4,789 crops are not distinct full boards, and its open-defect test subset has only 14 boxes. These results do not establish reliability on arbitrary boards or factory readiness. The report discusses source reliability, dataset bias, human accountability, privacy, inspection jobs and future evaluation.
-
-The published comparison model card declares MIT. Ultralytics source is distributed under AGPL-3.0 with enterprise licensing available; source, datasets and pretrained weights have separate terms. PCB-IND examples are attributed to Hao Yan under CC BY 4.0, with group-added annotations and layout identified.
-
-Fusion concept: [Weighted Boxes Fusion, Solovyev, Wang and Gabruseva](https://arxiv.org/abs/1910.13302). Our implementation limits votes per view and matching region.
+Ultralytics code and derivatives retain their applicable AGPL-3.0 terms; datasets, other libraries and general initialization weights have their own terms. The project cites the original sources and does not claim their work as the group's contribution.

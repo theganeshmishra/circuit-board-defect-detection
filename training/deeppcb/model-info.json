@@ -1,0 +1,18 @@
+{
+  "sha256": "80faf5522cd9b80d4ec13f5ae51a92e1cfd9fdf380b95df93e95ea569c69199f",
+  "raw_bytes": 12768369,
+  "shuffle_bytes": 4,
+  "precision": "FP32",
+  "training_checkpoint_sha256": "0d8ab4f3eecec676c6171f33f61535c4bcc66a81c0b61b0256e47fb51d47f760",
+  "source": "Group model trained locally for 20 epochs on DeepPCB; general COCO initialization only.",
+  "canvas": 672,
+  "border": 16,
+  "classes": [
+    "open",
+    "short",
+    "mousebite",
+    "spur",
+    "copper",
+    "pin-hole"
+  ]
+}
