@@ -1,5 +1,8 @@
 {
   "py39": {
+    "model_inference_images": 1500,
+    "official_test_images": 500,
+    "diagnostic_mAP50_percent": 97.9,
     "executed_cells": 12,
     "in_order": true,
     "errors": 0,
@@ -7,6 +10,9 @@
     "displayed_mAP50_95_percent": 69.96
   },
   "py312": {
+    "model_inference_images": 1500,
+    "official_test_images": 500,
+    "diagnostic_mAP50_percent": 97.9,
     "executed_cells": 12,
     "in_order": true,
     "errors": 0,
@@ -27,14 +33,14 @@
     "validation": 200,
     "test": 500
   },
-  "AP_formula_matches_ultralytics_on_full_prediction_set": true,
+  "AP_formula_parity_checked_on_official_500_prediction_set": true,
   "unit_tests": {
-    "py39_passed": 4,
-    "py312_passed": 4
+    "py39_passed": 8,
+    "py312_passed": 8
   },
-  "notebook_sha256": "5060a5c808a512169971969ae24a9b3b3921443a0f8df320f400e323ae2020f0",
-  "notebook_bytes": 14393968,
-  "visible_code_lines": 320,
+  "notebook_sha256": "78356fca6b60278ee890fcc5fa679fcdf20aef838b02717c4c0a13997419cc4a",
+  "notebook_bytes": 14396925,
+  "visible_code_lines": 329,
   "previous_visible_code_lines": 378,
   "original_visible_code_lines": 496,
   "embedded_models": 1,
@@ -42,5 +48,8 @@
   "report_unchanged": true,
   "report_sha256": "d8b4aa48547c5aa41d80d49cc3d1c7dc32ea50232001a2dfa6b70c381471c2ac",
   "test_reused": true,
-  "scope": "Both local kernels executed the full 500-image comparison and model evaluation. Colab and VS Code interfaces were not tested. The report retains the earlier broader study. Additional PCB-IND work was stopped and archived locally after the user selected DeepPCB."
+  "scope": "Both local kernels processed all 1500 defective images and separately evaluated the official 500-image test. The all-image diagnostic includes 800 training and 200 validation images. Colab and VS Code interfaces were not tested. The report retains the earlier broader study. Additional PCB-IND work was stopped and archived locally after the user selected DeepPCB.",
+  "model_inference_images": 1500,
+  "diagnostic_contains_training_images": true,
+  "all_images_diagnostic_mAP50": 0.9790101245980839
 }

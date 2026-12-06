@@ -1,0 +1,60 @@
+{
+  "split": "all",
+  "evaluated_images": 1500,
+  "evaluated_boxes": 10013,
+  "mAP50": 0.9790101245980839,
+  "mAP50_95": 0.7272593391229989,
+  "model_sha256": "80faf5522cd9b80d4ec13f5ae51a92e1cfd9fdf380b95df93e95ea569c69199f",
+  "per_class": [
+    {
+      "id": 0,
+      "name": "open",
+      "AP50": 0.9857769859974389,
+      "AP50_95": 0.6684784218213292,
+      "diagnostic_boxes": 1942
+    },
+    {
+      "id": 1,
+      "name": "short",
+      "AP50": 0.9508534796800434,
+      "AP50_95": 0.6286054605550246,
+      "diagnostic_boxes": 1506
+    },
+    {
+      "id": 2,
+      "name": "mousebite",
+      "AP50": 0.977178373449697,
+      "AP50_95": 0.7115250281827004,
+      "diagnostic_boxes": 1965
+    },
+    {
+      "id": 3,
+      "name": "spur",
+      "AP50": 0.9815619219049853,
+      "AP50_95": 0.7023222449319582,
+      "diagnostic_boxes": 1625
+    },
+    {
+      "id": 4,
+      "name": "copper",
+      "AP50": 0.9918107204840332,
+      "AP50_95": 0.850655937310292,
+      "diagnostic_boxes": 1474
+    },
+    {
+      "id": 5,
+      "name": "pin-hole",
+      "AP50": 0.9868792660723046,
+      "AP50_95": 0.8019689419366897,
+      "diagnostic_boxes": 1501
+    }
+  ],
+  "contains_training_images": true,
+  "exposure_counts": {
+    "training": 800,
+    "validation": 200,
+    "official_test": 500
+  },
+  "scope": "All-image diagnostic includes training and validation data; not a held-out test score.",
+  "official_test_subset_reused": true
+}

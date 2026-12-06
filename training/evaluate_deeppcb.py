@@ -1,4 +1,4 @@
-"""Reproduce the full official DeepPCB evaluation using OpenCV and NumPy."""
+"""Evaluate the official test set or run a separate all-image diagnostic."""
 import argparse
 import hashlib
 import json
@@ -9,13 +9,34 @@ import cv2 as cv
 import numpy as np
 from deeppcb_detector import NAMES, predict, match_detections, average_precision
 
+
+def read_samples(archive, prefix, split):
+    if split not in ['test', 'all']:
+        raise ValueError('Choose test or all.')
+    files = ['test.txt'] if split == 'test' else ['trainval.txt', 'test.txt']
+    samples = []
+    for filename in files:
+        rows = [line.split() for line in archive.read(prefix+filename).decode().splitlines() if line.strip()]
+        if len(rows) != (500 if filename == 'test.txt' else 1000):
+            raise ValueError('The official split sizes must remain 1000 development and 500 test.')
+        samples.extend(rows)
+    expected = 500 if split == 'test' else 1500
+    if len(samples) != expected or len({sample[0] for sample in samples}) != expected:
+        raise ValueError('Unexpected image count or overlapping dataset splits.')
+    return sorted(samples, key=lambda sample: Path(sample[0]).stem)
+
+
 if __name__ == '__main__':
     here = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--model', type=Path, default=here/'deeppcb/model.onnx')
     parser.add_argument('--archive', type=Path, default=here.parent/'DeepPCB-data.zip')
-    parser.add_argument('--output', type=Path, default=Path('deeppcb-evaluation.json'))
+    parser.add_argument('--split', choices=['test', 'all'], default='test',
+                        help='All is a diagnostic containing training and validation images.')
+    parser.add_argument('--output', type=Path)
     args = parser.parse_args()
+    if args.output is None:
+        args.output = Path('deeppcb-evaluation.json' if args.split == 'test' else 'deeppcb-all-images-diagnostic.json')
     revision = '08e98c4db5922613fb97176eb3d6497d48260cb1'
     if not args.archive.exists():
         partial = args.archive.with_suffix('.download')
@@ -26,9 +47,7 @@ if __name__ == '__main__':
     net = cv.dnn.readNetFromONNX(str(args.model))
     hits, confidence, predicted, targets = [], [], [], []
     with ZipFile(args.archive) as archive:
-        samples = sorted([line.split() for line in archive.read(prefix+'test.txt').decode().splitlines()
-                          if line.strip()], key=lambda sample: Path(sample[0]).stem)
-        assert len(samples) == 500
+        samples = read_samples(archive, prefix, args.split)
         for index, (image, label) in enumerate(samples, 1):
             tested = cv.imdecode(np.frombuffer(archive.read(prefix+image[:-4]+'_test.jpg'), np.uint8), cv.IMREAD_GRAYSCALE)
             rows = np.asarray([list(map(int, line.split())) for line in archive.read(prefix+label).decode().splitlines()
@@ -38,15 +57,21 @@ if __name__ == '__main__':
             hits.extend(match_detections(detections, truth, classes))
             confidence.extend(detections[:, 4]); predicted.extend(detections[:, 5]); targets.extend(classes)
             if index % 100 == 0:
-                print('Evaluated', index, 'of 500 images', flush=True)
+                print('Evaluated', index, 'of', len(samples), 'images', flush=True)
     targets = np.asarray(targets)
     ap = average_precision(np.asarray(hits).reshape(-1, 10), np.asarray(confidence), np.asarray(predicted), targets)
-    result = {'test_images': len(samples), 'test_boxes': len(targets),
+    result = {'split': args.split, 'evaluated_images': len(samples), 'evaluated_boxes': len(targets),
               'mAP50': float(ap[:, 0].mean()), 'mAP50_95': float(ap.mean()),
               'model_sha256': hashlib.sha256(args.model.read_bytes()).hexdigest(),
-              'test_reused': True,
-              'per_class': [{'id': i, 'name': name, 'test_boxes': int((targets == i).sum()),
+              'per_class': [{'id': i, 'name': name,
+                             ('test_boxes' if args.split == 'test' else 'diagnostic_boxes'): int((targets == i).sum()),
                              'AP50': float(ap[i, 0]), 'AP50_95': float(ap[i].mean())} for i, name in enumerate(NAMES)]}
+    if args.split == 'test':
+        result.update(test_images=500, test_boxes=len(targets), contains_training_images=False, test_reused=True)
+    else:
+        result.update(contains_training_images=True, official_test_subset_reused=True,
+                      exposure_counts={'training': 800, 'validation': 200, 'official_test': 500},
+                      scope='All-image diagnostic includes training and validation data; not a held-out test score.')
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2)+'\n')
     print(json.dumps(result, indent=2))

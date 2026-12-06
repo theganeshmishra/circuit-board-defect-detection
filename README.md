@@ -12,7 +12,7 @@ The main project uses **one dataset: DeepPCB**. It compares a reference-based Op
 
 The report retains the earlier broader study; this update focuses the notebook and its code on DeepPCB.
 
-The notebook is self-contained: it embeds our FP32 model and training history. **12 code cells**, **320 visible code lines**, approximately **13.7 MiB**. It recomputes the full official 500-image test, rather than displaying a cached neural-network score. No PyTorch or model conversion is required to run it.
+The notebook is self-contained: it embeds our FP32 model and training history. **12 code cells**, **329 visible code lines**, approximately **13.7 MiB**. It processes **all 1,500 defective images** and separately recomputes the **official 500-image test score**, rather than displaying a cached neural-network score. The all-image diagnostic includes training and validation images. No PyTorch or model conversion is required to run it.
 
 ## Run
 
@@ -37,6 +37,8 @@ DeepPCB contains **1,500 original image pairs** and six defect classes. Our neur
 - Our model, refreshed OpenCV FP32 evaluation: **95.97% mAP50 / 69.96% mAP50–95**, on **all 500 test images / 3,140 boxes**, with all six classes included.
 - The notebook also computes our model's localization precision, recall and F1 using the same matching rule as the classical baseline.
 
+**All 1,500 images are processed, but 500 form the official test set.** The other 1,000 include 800 training and 200 validation images. Their combined diagnostic score is not held-out test performance; the separate 500-image result is the test result. No image flips or repeated copies are counted as new independent images.
+
 F1 and mAP measure different conditions. mAP50 is a detection measure, not image-classification accuracy. The original PyTorch test log recorded **95.90% / 69.91%**; the refreshed OpenCV backend/postprocessing gives slightly different values. The notebook recomputes its own values directly.
 
 Our exact checkpoint is [best.pt](training/runs/train/weights/best.pt), with [20-epoch training history](training/runs/train/results.csv), [training log](training/training.log) and [original test plots](training/runs/official-test/). The checkpoint matches the original local training artifact byte for byte. The model is initialized from general COCO weights and trained by the group; it is not the published PCB-Prune checkpoint used in an earlier project version.
@@ -58,7 +60,10 @@ To reproduce the refreshed OpenCV benchmark without PyTorch:
 
 ```sh
 python training/evaluate_deeppcb.py
+python training/evaluate_deeppcb.py --split all
 ```
+
+The default command evaluates only the official test set. `--split all` writes a separately named diagnostic result that explicitly records training/validation exposure.
 
 The ready FP32 export is [model.onnx](training/deeppcb/model.onnx). Optional re-export uses `python training/export_deeppcb.py` in the separate training/export environment; running the notebook does not need export dependencies.
 
