@@ -81,6 +81,6 @@ Re-exporting may change ONNX metadata and its file hash; the published frozen ex
 python -m unittest discover -s training/industrial -p 'test_*.py'
 ```
 
-Nine OpenCV-only tests cover input padding, RGB order, inverse transforms, fusion, independent votes, class-aware suppression and combining different model resolutions in original image coordinates. Three additional training-metric checks run when training dependencies are installed. Notebook checks and public benchmark reproduction are recorded in `verification.json`.
+OpenCV-only tests cover input padding, RGB order, inverse transforms, fusion, independent votes, class-aware suppression and combining different model resolutions in original image coordinates. Three additional training-metric checks run when training dependencies are installed. Notebook checks and public benchmark reproduction are recorded in `verification.json`.
 
 Dataset: [Hao Yan, PCB-IND v4, CC BY 4.0](https://doi.org/10.5281/zenodo.19723114). Initial model and library terms are described in the project README. Raw datasets, temporary exports and training caches remain outside Git.

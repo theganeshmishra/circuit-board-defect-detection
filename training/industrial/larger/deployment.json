@@ -1,0 +1,37 @@
+{
+  "name": "Validation-selected PCB-IND detector",
+  "method": "three-checkpoint-horizontal",
+  "fusion": "shared",
+  "models": [
+    {
+      "key": "original",
+      "path": "../multiview/model.onnx",
+      "resize": 320,
+      "views": [
+        "identity",
+        "lr"
+      ],
+      "sha256": "ef4f1ef55a792759b84ded8e15184e31b4f5dbd0a4e636b45e57afe6f12e6e2a"
+    },
+    {
+      "key": "refined",
+      "path": "../fine-tune/model.onnx",
+      "resize": 416,
+      "views": [
+        "identity",
+        "lr"
+      ],
+      "sha256": "8defaabfdc7eb23bfc3d23f16f893045e9460e30341a9afb74638c71937cfcca"
+    },
+    {
+      "key": "larger",
+      "path": "model.onnx",
+      "resize": 320,
+      "views": [
+        "identity",
+        "lr"
+      ],
+      "sha256": "d9d59d3d12217e0ae3514477f0de4a63607460035424a67e764f1db4fb53c7a2"
+    }
+  ]
+}

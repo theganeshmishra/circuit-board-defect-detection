@@ -1,0 +1,352 @@
+{
+  "method": "three-checkpoint-horizontal",
+  "candidate_selected_on_validation": "three-checkpoint-horizontal",
+  "candidate_test": {
+    "mAP50": 0.7614753099829296,
+    "mAP50_95": 0.5557633234394819,
+    "precision": 0.7680658916011432,
+    "recall": 0.7054819787054223,
+    "per_class": [
+      {
+        "id": 0,
+        "name": "mouse_bite",
+        "AP50": 0.7970781083031016,
+        "AP50_95": 0.5400302894320111,
+        "test_boxes": 91
+      },
+      {
+        "id": 1,
+        "name": "missing_copper",
+        "AP50": 0.9063638923816737,
+        "AP50_95": 0.7556057192723171,
+        "test_boxes": 132
+      },
+      {
+        "id": 2,
+        "name": "scratch",
+        "AP50": 0.9460279294262446,
+        "AP50_95": 0.7137908376831399,
+        "test_boxes": 92
+      },
+      {
+        "id": 3,
+        "name": "spurious_copper",
+        "AP50": 0.7010636021455512,
+        "AP50_95": 0.5580114059399602,
+        "test_boxes": 43
+      },
+      {
+        "id": 4,
+        "name": "copper_burr",
+        "AP50": 0.9086154497290677,
+        "AP50_95": 0.6276736548905739,
+        "test_boxes": 76
+      },
+      {
+        "id": 5,
+        "name": "stain",
+        "AP50": 0.5827461438083761,
+        "AP50_95": 0.38807210190638136,
+        "test_boxes": 52
+      },
+      {
+        "id": 6,
+        "name": "short",
+        "AP50": 0.8224177905020593,
+        "AP50_95": 0.578849455593965,
+        "test_boxes": 47
+      },
+      {
+        "id": 7,
+        "name": "open",
+        "AP50": 0.42748956356736234,
+        "AP50_95": 0.2840731227975061,
+        "test_boxes": 14
+      }
+    ]
+  },
+  "candidate_deployed": true,
+  "deployment_decision": "Candidate validation selection preceded its reused-test evaluation. Retain the previous release if candidate test mAP50 does not improve; this release guard uses an already-examined benchmark, not independent confirmation.",
+  "validation": {
+    "mAP50": 0.8612247262289252,
+    "mAP50_95": 0.6183332484418835,
+    "precision": 0.794496086484112,
+    "recall": 0.819871777251633,
+    "per_class": [
+      {
+        "id": 0,
+        "name": "mouse_bite",
+        "AP50": 0.8598922583832422,
+        "AP50_95": 0.581445502424912
+      },
+      {
+        "id": 1,
+        "name": "missing_copper",
+        "AP50": 0.9372011255044425,
+        "AP50_95": 0.8177987036469243
+      },
+      {
+        "id": 2,
+        "name": "scratch",
+        "AP50": 0.9615504962745562,
+        "AP50_95": 0.8155883342992027
+      },
+      {
+        "id": 3,
+        "name": "spurious_copper",
+        "AP50": 0.7675449789192713,
+        "AP50_95": 0.5722574084028813
+      },
+      {
+        "id": 4,
+        "name": "copper_burr",
+        "AP50": 0.9413049494364462,
+        "AP50_95": 0.620310844431884
+      },
+      {
+        "id": 5,
+        "name": "stain",
+        "AP50": 0.6160652857522418,
+        "AP50_95": 0.39138055468818417
+      },
+      {
+        "id": 6,
+        "name": "short",
+        "AP50": 0.9100580021497664,
+        "AP50_95": 0.6070347489259207
+      },
+      {
+        "id": 7,
+        "name": "open",
+        "AP50": 0.8961807134114357,
+        "AP50_95": 0.5408498907151601
+      }
+    ]
+  },
+  "test": {
+    "mAP50": 0.7614753099829296,
+    "mAP50_95": 0.5557633234394819,
+    "precision": 0.7680658916011432,
+    "recall": 0.7054819787054223,
+    "per_class": [
+      {
+        "id": 0,
+        "name": "mouse_bite",
+        "AP50": 0.7970781083031016,
+        "AP50_95": 0.5400302894320111,
+        "test_boxes": 91
+      },
+      {
+        "id": 1,
+        "name": "missing_copper",
+        "AP50": 0.9063638923816737,
+        "AP50_95": 0.7556057192723171,
+        "test_boxes": 132
+      },
+      {
+        "id": 2,
+        "name": "scratch",
+        "AP50": 0.9460279294262446,
+        "AP50_95": 0.7137908376831399,
+        "test_boxes": 92
+      },
+      {
+        "id": 3,
+        "name": "spurious_copper",
+        "AP50": 0.7010636021455512,
+        "AP50_95": 0.5580114059399602,
+        "test_boxes": 43
+      },
+      {
+        "id": 4,
+        "name": "copper_burr",
+        "AP50": 0.9086154497290677,
+        "AP50_95": 0.6276736548905739,
+        "test_boxes": 76
+      },
+      {
+        "id": 5,
+        "name": "stain",
+        "AP50": 0.5827461438083761,
+        "AP50_95": 0.38807210190638136,
+        "test_boxes": 52
+      },
+      {
+        "id": 6,
+        "name": "short",
+        "AP50": 0.8224177905020593,
+        "AP50_95": 0.578849455593965,
+        "test_boxes": 47
+      },
+      {
+        "id": 7,
+        "name": "open",
+        "AP50": 0.42748956356736234,
+        "AP50_95": 0.2840731227975061,
+        "test_boxes": 14
+      }
+    ]
+  },
+  "previous_test": {
+    "mAP50": 0.7553364873413033,
+    "mAP50_95": 0.5450095494918227,
+    "precision": 0.7228037160270824,
+    "recall": 0.7080758900070888,
+    "per_class": [
+      {
+        "id": 0,
+        "name": "mouse_bite",
+        "AP50": 0.795670122203292,
+        "AP50_95": 0.5353423465124681,
+        "test_boxes": 91
+      },
+      {
+        "id": 1,
+        "name": "missing_copper",
+        "AP50": 0.9096520008392915,
+        "AP50_95": 0.7634243794594247,
+        "test_boxes": 132
+      },
+      {
+        "id": 2,
+        "name": "scratch",
+        "AP50": 0.9372903867862791,
+        "AP50_95": 0.7110162943898113,
+        "test_boxes": 92
+      },
+      {
+        "id": 3,
+        "name": "spurious_copper",
+        "AP50": 0.6575548169543903,
+        "AP50_95": 0.5277337357675604,
+        "test_boxes": 43
+      },
+      {
+        "id": 4,
+        "name": "copper_burr",
+        "AP50": 0.9069632769713646,
+        "AP50_95": 0.6183854379177764,
+        "test_boxes": 76
+      },
+      {
+        "id": 5,
+        "name": "stain",
+        "AP50": 0.5804910969322684,
+        "AP50_95": 0.3686409330315478,
+        "test_boxes": 52
+      },
+      {
+        "id": 6,
+        "name": "short",
+        "AP50": 0.8119599866219528,
+        "AP50_95": 0.5559540302078174,
+        "test_boxes": 47
+      },
+      {
+        "id": 7,
+        "name": "open",
+        "AP50": 0.4431102114215873,
+        "AP50_95": 0.27957923864817513,
+        "test_boxes": 14
+      }
+    ]
+  },
+  "initial_single_view_test_mAP50": 0.7277331512491847,
+  "test_images": 478,
+  "test_boxes": 547,
+  "test_reused": true,
+  "target_mAP50": 0.9,
+  "target_reached": false,
+  "training_epochs": 60,
+  "training_selected_epoch": 51,
+  "profile": {
+    "name": "Validation-selected PCB-IND detector",
+    "method": "three-checkpoint-horizontal",
+    "fusion": "shared",
+    "models": [
+      {
+        "key": "original",
+        "path": "../multiview/model.onnx",
+        "resize": 320,
+        "views": [
+          "identity",
+          "lr"
+        ],
+        "sha256": "ef4f1ef55a792759b84ded8e15184e31b4f5dbd0a4e636b45e57afe6f12e6e2a"
+      },
+      {
+        "key": "refined",
+        "path": "../fine-tune/model.onnx",
+        "resize": 416,
+        "views": [
+          "identity",
+          "lr"
+        ],
+        "sha256": "8defaabfdc7eb23bfc3d23f16f893045e9460e30341a9afb74638c71937cfcca"
+      },
+      {
+        "key": "larger",
+        "path": "model.onnx",
+        "resize": 320,
+        "views": [
+          "identity",
+          "lr"
+        ],
+        "sha256": "d9d59d3d12217e0ae3514477f0de4a63607460035424a67e764f1db4fb53c7a2"
+      }
+    ]
+  },
+  "demo_models": [
+    {
+      "key": "original",
+      "sha256": "29e508c10cc0c98bf8305a4d848841650e9b0d5759c61554cfe12bef34c08437",
+      "resize": 320,
+      "canvas": 352,
+      "views": [
+        "identity",
+        "lr"
+      ],
+      "runtime_filename": "PCB-IND-YOLOv8n.onnx",
+      "precision": "FP16 weights with FP32 input/output; inference demonstration only",
+      "raw_bytes": 6359208,
+      "shuffle_bytes": 2,
+      "packing": "Lossless byte shuffle and standard-library LZMA; decoded ONNX bytes match the recorded SHA256."
+    },
+    {
+      "key": "refined",
+      "sha256": "6150c8fd7a4a097ae3904589bb4773e6765deaed64d20dc2e6aa6543cff67953",
+      "resize": 416,
+      "canvas": 448,
+      "views": [
+        "identity",
+        "lr"
+      ],
+      "runtime_filename": "PCB-IND-Refined.onnx",
+      "precision": "FP16 weights with FP32 input/output; inference demonstration only",
+      "raw_bytes": 6374965,
+      "shuffle_bytes": 2,
+      "packing": "Lossless byte shuffle and standard-library LZMA; decoded ONNX bytes match the recorded SHA256."
+    },
+    {
+      "key": "larger",
+      "sha256": "627bd570935669c3386474d67307a5a099118d9c38818a85478cd7d019d36f4f",
+      "resize": 320,
+      "canvas": 352,
+      "views": [
+        "identity",
+        "lr"
+      ],
+      "runtime_filename": "PCB-IND-Larger.onnx",
+      "precision": "FP16 weights with FP32 input/output; inference demonstration only",
+      "raw_bytes": 22347914,
+      "shuffle_bytes": 2,
+      "packing": "Lossless byte shuffle and standard-library LZMA; decoded ONNX bytes match the recorded SHA256."
+    }
+  ],
+  "demo_verification": {
+    "validation_images": 16,
+    "maximum_raw_class_score_difference_identity_view": 0.003241121768951416,
+    "display_label_multisets_identical": 16,
+    "note": "Full benchmark metrics use frozen FP32 models; the notebook recomputes one-image inference with FP16 weights."
+  }
+}

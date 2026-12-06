@@ -31,11 +31,13 @@ The updated notebook is checked from top to bottom on Python 3.9.6 and Python 3.
 
 ## Latest code improvement
 
-After 15 additional local training epochs, a validation-selected combination of our original and fine-tuned checkpoints improved PCB-IND **test mAP@0.50 from 74.22% to 75.53%** and mAP@0.50–0.95 from 52.99% to 54.50%. The original single-view result was 72.77% / 51.96%. The new code combines original and horizontally flipped views from both checkpoints, with predictions mapped into the same image coordinates before fusion.
+A completed **60-epoch YOLOv8s trial** and validation-selected three-checkpoint horizontal ensemble improved PCB-IND **test mAP@0.50 from 75.53% to 76.15%** and mAP@0.50–0.95 from 54.50% to 55.58%. The original single-view result was 72.77% / 51.96%. The new profile combines our original nano detector, its fine-tuned follow-up and the larger model. Checkpoints and inference settings were selected on validation before this test evaluation.
 
-[Training history, checkpoints, models and all comparisons](training/industrial/fine-tune/) document the measured result. The fine-tuned checkpoint alone failed the two-metric validation rule; a subsequent fixed ensemble improved both validation measures before test evaluation. The official test set had already been examined for earlier versions. **This is a reused benchmark comparison, not fresh independent confirmation. The 90% target across all datasets remains unmet.**
+[Training evidence, models and all validation comparisons](training/industrial/larger/) preserve the full experiment. Separate [PKU inference trials](training/reference-assisted/tta/) reached **87.73% test mAP@0.50**, with slightly lower stricter mAP than its original model. Uniform PKU augmentation and box calibration failed to improve test performance; those results are retained, too.
 
-The notebook runs the new ensemble using embedded models and keeps the same 13 code cells. The report retains the earlier baseline study, following the request to focus on code.
+**The 90% target across all datasets remains unmet.** These official test sets were already examined in previous experiments. The latest values are reused benchmark comparisons, not fresh independent confirmation. More capacity or better validation scores did not guarantee better test results.
+
+The notebook keeps **13 code cells** and embeds the required model files using lossless packing. It restores and checks their exact bytes before inference; running it requires no model conversion or PyTorch. The report remains the earlier baseline study, following the request to focus on code.
 
 ## Measured results
 
@@ -54,10 +56,12 @@ The original OpenCV pipeline does not meet both 80% precision and recall targets
 |---|---:|---:|---:|
 | DeepPCB, YOLOv8n, 20 epochs | 500 | 95.90% | 69.91% |
 | PKU, reference-assisted YOLOv8n | 100 | 87.11% | 46.15% |
+| PKU, class-adaptive augmentation alternative | 100 | 87.73% | 45.63% |
 | PKU, validation-selected region classifier | 100 | 84.58% | See saved results |
 | PCB-IND, original eight-class YOLOv8n | 478 | 72.77% | 51.96% |
 | PCB-IND, validation-selected horizontal views | 478 | 74.22% | 52.99% |
-| PCB-IND, validation-selected two-checkpoint ensemble | 478 | 75.53% | 54.50% |
+| PCB-IND, previous two-checkpoint ensemble | 478 | 75.53% | 54.50% |
+| PCB-IND, selected three-checkpoint ensemble | 478 | 76.15% | 55.58% |
 
 mAP is a detection measure, not classification accuracy or the localization F1 above. These are different models, datasets and class sets. PKU models need matching normal templates; the industrial model uses a single AOI crop. **90% performance across all datasets has not been established.**
 
@@ -91,10 +95,10 @@ PYTORCH_ENABLE_MPS_FALLBACK=1 python training/train_industrial.py --device mps
 
 The preparation script verifies the pinned archive checksum, extracts only the YOLO image copy, and keeps the official **3,833 train / 478 validation / 478 test** split. Training selects checkpoints on validation mAP@0.50–0.95, then evaluates test. Existing runs are preserved by incrementing output names. Raw images and new runs stay local.
 
-For the latest fine-tuning and ensemble, follow the [additional training and inference instructions](training/industrial/fine-tune/). The inference command is:
+For the latest larger-model trial and selected profile, follow the [training and inference instructions](training/industrial/larger/). The inference command is:
 
 ```sh
-python training/industrial/ensemble.py /path/to/300-by-300-image.jpg --output prediction.png
+python training/industrial/configured_detector.py /path/to/300-by-300-image.jpg --output prediction.png
 ```
 
 [Industrial training evidence and detailed instructions](training/industrial/) include the selected checkpoint, ready-to-use ONNX model, arguments, epoch history, class results, test plots and data manifest. [PKU experiments](training/reference-assisted/) preserve the normal-template pipelines and their limitations. The earlier five-epoch [combined-source experiment](training/expanded/) remains documented separately.
@@ -110,3 +114,5 @@ python training/industrial/ensemble.py /path/to/300-by-300-image.jpg --output pr
 DeepPCB and PKU contain artificial defects. PCB-IND supplies real AOI regions, but the 4,789 crops are not distinct full boards, and its open-defect test subset has only 14 boxes. These results do not establish reliability on arbitrary boards or factory readiness. The report discusses source reliability, dataset bias, human accountability, privacy, inspection jobs and future evaluation.
 
 The published comparison model card declares MIT. Ultralytics source is distributed under AGPL-3.0 with enterprise licensing available; source, datasets and pretrained weights have separate terms. PCB-IND examples are attributed to Hao Yan under CC BY 4.0, with group-added annotations and layout identified.
+
+Fusion concept: [Weighted Boxes Fusion, Solovyev, Wang and Gabruseva](https://arxiv.org/abs/1910.13302). Our implementation limits votes per view and matching region.

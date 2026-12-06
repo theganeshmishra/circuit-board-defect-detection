@@ -1,0 +1,19 @@
+{
+  "context": "Subsequent exploratory comparison after uniform augmentation passed validation but reduced the already-examined PKU test benchmark to 85.83%. No fresh independent confirmation is claimed.",
+  "rule": "Use built-in augmentation only for classes that strictly improve both validation AP50 and AP50-95 relative to the single-view frozen checkpoint; other classes use single-view predictions.",
+  "selected_class_ids": [
+    0,
+    2,
+    3
+  ],
+  "selected_classes": [
+    "open",
+    "mousebite",
+    "spur"
+  ],
+  "class_selection_source": "Baseline and augmented validation per-class metrics on board 10, never per-class test metrics.",
+  "inference": "Class-specific predictions are concatenated, ranked by confidence, and limited to the same maximum 300 detections per image. Matching references are required.",
+  "selection": "Recompute full validation; require both aggregate metrics to improve over single-view baseline before any follow-up reused-test evaluation.",
+  "test_scope": "Same 100 previously examined images on boards 11 and 12; test already used for baseline and uniform TTA evaluation.",
+  "test_evaluated": false
+}

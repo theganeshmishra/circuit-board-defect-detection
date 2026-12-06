@@ -26,3 +26,9 @@ training/industrial/refinement/cache/
 training/industrial/refinement-two-view/cache/
 training/industrial/multiview/runs/
 training/industrial/fine-tune/runs/
+training/industrial/larger/runs/
+
+# General COCO initialization is downloaded locally.
+/yolov8s.pt
+training/reference-assisted/tta/runs/
+PCB-IND-Larger.onnx

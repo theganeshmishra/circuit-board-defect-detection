@@ -1,0 +1,12 @@
+{
+  "checkpoint_sha256": "f8e99882c179f960e12f4dc0cf34e264c65a52649519e549202299517d3fd557",
+  "cached_baseline_absolute_difference": {
+    "mAP50": 0.0,
+    "mAP50_95": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+  },
+  "geometry_and_selection_tests": 4,
+  "test_reused": true,
+  "scope": "PKU method checks before the final notebook packaging; the notebook displays saved PKU results and does not run these optional benchmarks."
+}

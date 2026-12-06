@@ -1,0 +1,154 @@
+{
+  "checkpoint_sha256": "f8e99882c179f960e12f4dc0cf34e264c65a52649519e549202299517d3fd557",
+  "augmented_class_ids": [
+    0,
+    2,
+    3
+  ],
+  "class_selection": "Both class AP50 and AP50-95 must improve on validation.",
+  "baseline_validation": {
+    "mAP50": 0.7047167732963923,
+    "mAP50_95": 0.32098270201606327,
+    "precision": 0.5895455971387072,
+    "recall": 0.7431288522394752,
+    "per_class": [
+      {
+        "id": 0,
+        "name": "open",
+        "AP50": 0.7870165753786442,
+        "AP50_95": 0.39219042804836257,
+        "boxes": 30
+      },
+      {
+        "id": 1,
+        "name": "short",
+        "AP50": 0.6817968231246043,
+        "AP50_95": 0.14622488718791485,
+        "boxes": 25
+      },
+      {
+        "id": 2,
+        "name": "mousebite",
+        "AP50": 0.7210803144373803,
+        "AP50_95": 0.32713061605832305,
+        "boxes": 26
+      },
+      {
+        "id": 3,
+        "name": "spur",
+        "AP50": 0.5559144517712624,
+        "AP50_95": 0.2626910335641453,
+        "boxes": 25
+      },
+      {
+        "id": 4,
+        "name": "copper",
+        "AP50": 0.7777757017700698,
+        "AP50_95": 0.47667654522157016,
+        "boxes": 31
+      }
+    ]
+  },
+  "validation": {
+    "mAP50": 0.7386659634969044,
+    "mAP50_95": 0.3490510615384928,
+    "precision": 0.5807228797532794,
+    "recall": 0.8177351947023631,
+    "per_class": [
+      {
+        "id": 0,
+        "name": "open",
+        "AP50": 0.8182298582424441,
+        "AP50_95": 0.43687382168445854,
+        "boxes": 30
+      },
+      {
+        "id": 1,
+        "name": "short",
+        "AP50": 0.6817968231246043,
+        "AP50_95": 0.14622488718791485,
+        "boxes": 25
+      },
+      {
+        "id": 2,
+        "name": "mousebite",
+        "AP50": 0.7653190233889652,
+        "AP50_95": 0.37029393634589514,
+        "boxes": 26
+      },
+      {
+        "id": 3,
+        "name": "spur",
+        "AP50": 0.650208410958439,
+        "AP50_95": 0.3151861172526253,
+        "boxes": 25
+      },
+      {
+        "id": 4,
+        "name": "copper",
+        "AP50": 0.7777757017700698,
+        "AP50_95": 0.47667654522157016,
+        "boxes": 31
+      }
+    ]
+  },
+  "selected": true,
+  "split_images": {
+    "train": 451,
+    "val": 27,
+    "test": 100
+  },
+  "test_evaluated": true,
+  "scope": "Subsequent exploratory comparison; the test benchmark was already examined for baseline and uniform augmentation.",
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.15.0",
+    "ultralytics": "8.4.215",
+    "device": "cpu"
+  },
+  "test": {
+    "mAP50": 0.8773263627002781,
+    "mAP50_95": 0.4563489237476437,
+    "precision": 0.7672876189528911,
+    "recall": 0.8671533048647305,
+    "per_class": [
+      {
+        "id": 0,
+        "name": "open",
+        "AP50": 0.9669664297727344,
+        "AP50_95": 0.5198235901013668,
+        "boxes": 101
+      },
+      {
+        "id": 1,
+        "name": "short",
+        "AP50": 0.9153640218026908,
+        "AP50_95": 0.3798151059099844,
+        "boxes": 101
+      },
+      {
+        "id": 2,
+        "name": "mousebite",
+        "AP50": 0.9688989716484682,
+        "AP50_95": 0.5591147709404113,
+        "boxes": 100
+      },
+      {
+        "id": 3,
+        "name": "spur",
+        "AP50": 0.7515047119543097,
+        "AP50_95": 0.3885906275255764,
+        "boxes": 101
+      },
+      {
+        "id": 4,
+        "name": "copper",
+        "AP50": 0.7838976783231876,
+        "AP50_95": 0.4344005242608797,
+        "boxes": 101
+      }
+    ]
+  },
+  "test_reused": true,
+  "target_reached": false
+}

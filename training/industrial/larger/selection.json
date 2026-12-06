@@ -1,0 +1,72 @@
+{
+  "larger_checkpoint_sha256": "0d286e488ed2daa9ce16e42e1f11ec6c99c12e067a74d199cabe8a18ee84e73f",
+  "larger_onnx_sha256": "d9d59d3d12217e0ae3514477f0de4a63607460035424a67e764f1db4fb53c7a2",
+  "published_validation": {
+    "mAP50": 0.8590821996146544,
+    "mAP50_95": 0.6074813425814123
+  },
+  "selected_protocol": "three-checkpoint-horizontal",
+  "validation": {
+    "mAP50": 0.8612247262289252,
+    "mAP50_95": 0.6183332484418835,
+    "precision": 0.794496086484112,
+    "recall": 0.819871777251633,
+    "per_class": [
+      {
+        "id": 0,
+        "name": "mouse_bite",
+        "AP50": 0.8598922583832422,
+        "AP50_95": 0.581445502424912
+      },
+      {
+        "id": 1,
+        "name": "missing_copper",
+        "AP50": 0.9372011255044425,
+        "AP50_95": 0.8177987036469243
+      },
+      {
+        "id": 2,
+        "name": "scratch",
+        "AP50": 0.9615504962745562,
+        "AP50_95": 0.8155883342992027
+      },
+      {
+        "id": 3,
+        "name": "spurious_copper",
+        "AP50": 0.7675449789192713,
+        "AP50_95": 0.5722574084028813
+      },
+      {
+        "id": 4,
+        "name": "copper_burr",
+        "AP50": 0.9413049494364462,
+        "AP50_95": 0.620310844431884
+      },
+      {
+        "id": 5,
+        "name": "stain",
+        "AP50": 0.6160652857522418,
+        "AP50_95": 0.39138055468818417
+      },
+      {
+        "id": 6,
+        "name": "short",
+        "AP50": 0.9100580021497664,
+        "AP50_95": 0.6070347489259207
+      },
+      {
+        "id": 7,
+        "name": "open",
+        "AP50": 0.8961807134114357,
+        "AP50_95": 0.5408498907151601
+      }
+    ]
+  },
+  "test_evaluated": false,
+  "target": {
+    "metric": "mAP50",
+    "value": 0.9,
+    "achieved_on_test": false
+  },
+  "selection": "Both validation measures must strictly improve, then maximize validation mAP50-95 across the six prospective larger-model candidates and the subsequent exploratory frozen class-wise candidate."
+}

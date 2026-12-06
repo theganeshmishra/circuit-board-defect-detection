@@ -1,0 +1,15 @@
+{
+  "hypothesis": "Compare inference on the unpadded square training canvas against the published validation-border ensemble.",
+  "context": "A secondary exploratory validation comparison while the larger-model run is in progress. The published test has been previously examined; no new test data are inspected for this comparison.",
+  "candidates": [
+    "original checkpoint, horizontal views, resize/canvas 320",
+    "fine-tuned checkpoint, horizontal views, resize/canvas 416",
+    "equal-vote combination of the preceding four views"
+  ],
+  "selection": "Strictly improve both published validation measures, then maximize validation mAP50-95 before any reused-test evaluation.",
+  "baseline": {
+    "mAP50": 0.8590821996146544,
+    "mAP50_95": 0.6074813425814123
+  },
+  "test_evaluated": false
+}

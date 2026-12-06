@@ -48,7 +48,7 @@ The second command compares protocols on validation only. Selection on test is r
 python -m unittest discover -s training/industrial -p 'test_*.py'
 ```
 
-Nine OpenCV-only checks cover transforms, box fusion, independent votes, class-aware suppression, padding and channel order. Three further training-metric checks run when the training dependencies are installed; they are skipped in an OpenCV-only environment. The custom metric implementation reproduced the original validator's validation results exactly before use.
+OpenCV-only checks cover transforms, box fusion, independent votes, class-aware suppression, padding and channel order. Three further training-metric checks run when the training dependencies are installed; they are skipped in an OpenCV-only environment. The custom metric implementation reproduced the original validator's validation results exactly before use.
 
 A 20-epoch context-region classifier did not beat the validation baseline. A two-view close-up/context classifier was stopped after 14 completed epochs without a validation gain. Neither classifier was selected or tested. Their scripts and validation histories are retained under `refine_classifier.py`, `refinement/` and `refinement-two-view/` for transparency. Generated caches remain local. Augmented crops do not increase the count of 4,789 independent source images.
 

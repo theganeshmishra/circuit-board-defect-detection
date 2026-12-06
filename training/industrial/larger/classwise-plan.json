@@ -1,0 +1,12 @@
+{
+  "hypothesis": "Retain and fuse each defect class separately when different defect types overlap.",
+  "method": "Class-wise per-view NMS at IoU .7, followed by confidence-weighted box fusion at IoU .55 independently per class, at most one vote per view and region. Scores average across all four views, including missing votes.",
+  "models": "Published original and follow-up nano checkpoints, with their published 320/416 resize and 16-pixel validation borders; identity and horizontal views.",
+  "source": "https://arxiv.org/abs/1910.13302",
+  "selection": "A single exploratory validation comparison; require strict improvement over both published validation measures before considering any test evaluation.",
+  "baseline": {
+    "mAP50": 0.8590821996146544,
+    "mAP50_95": 0.6074813425814123
+  },
+  "test_evaluated": false
+}

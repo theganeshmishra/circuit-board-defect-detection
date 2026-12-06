@@ -1,0 +1,17 @@
+{
+  "purpose": "Test a single built-in geometric augmentation protocol on the frozen reference-assisted YOLOv8n checkpoint.",
+  "data": {
+    "train": 451,
+    "validation": 27,
+    "test": 100,
+    "test_boards": [
+      "11",
+      "12"
+    ]
+  },
+  "input": "Reference context plus signed difference channels. Matching normal references are required; six-class model output, five defect classes represented in this split.",
+  "protocol": "Ultralytics built-in DetectionModel augment=True; default inference settings unchanged.",
+  "selection": "Require both validation mAP50 and mAP50-95 to strictly improve against a newly recomputed frozen baseline before any new test evaluation.",
+  "test_scope": "The same 100 test images already examined in the original experiment; any evaluation is a reused benchmark comparison.",
+  "test_evaluated": false
+}

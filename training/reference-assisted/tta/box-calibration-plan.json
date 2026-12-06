@@ -1,0 +1,23 @@
+{
+  "context": "A subsequent exploratory calibration after uniform TTA and class-adaptive augmentation had been evaluated on the reused PKU test benchmark. No per-class test metrics are used to select calibration factors.",
+  "input": "Frozen reference-assisted YOLOv8n with the class-adaptive augmentation rule selected on validation.",
+  "factor_grid": [
+    0.75,
+    0.9,
+    1.0,
+    1.1,
+    1.25,
+    1.5
+  ],
+  "geometry": "Multiply width and height around each predicted box centre after NMS, without changing scores, labels or the maximum detection count. Coordinates follow the un-clipped validator input-canvas convention.",
+  "selection": "For each represented class, retain factors that do not decrease either validation AP50 or AP50-95 versus factor 1. Select maximum class validation AP50, then AP50-95, then the factor closest to 1. Unrepresented classes keep factor 1.",
+  "verification": "First reproduce the uncalibrated full validation metrics exactly using cached predictions and the installed standard matching/metric implementation.",
+  "test_gate": "Require strict improvement in both aggregate validation metrics over the uncalibrated class-adaptive method before one follow-up reused-test evaluation.",
+  "data": {
+    "train": 451,
+    "validation": 27,
+    "test": 100
+  },
+  "test_scope": "Same previously examined 100-image benchmark, not fresh independent confirmation.",
+  "test_evaluated": false
+}

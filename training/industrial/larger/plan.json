@@ -1,0 +1,55 @@
+{
+  "purpose": "Attempt to improve the PCB-IND detector toward 90% mAP50 using a larger model; no guaranteed result.",
+  "training": {
+    "model": "YOLOv8s",
+    "initialization": "general COCO weights from official Ultralytics assets",
+    "initial_checkpoint_sha256": "1f47a78bf100391c2a140b7ac73a1caae18c32779be7d310658112f7ac9aa78a",
+    "epochs": 60,
+    "patience": 15,
+    "resize": 320,
+    "batch": 32,
+    "seed": 42,
+    "optimizer": "AdamW",
+    "lr0": 0.0015,
+    "class_balance_power": 0.5,
+    "mosaic": 0
+  },
+  "checkpoint_selection": "Maximum validation mAP50-95, with no test evaluation during training.",
+  "inference_comparison": {
+    "resize": 320,
+    "protocols": [
+      "identity",
+      "horizontal",
+      "flips",
+      "rotations",
+      "dihedral"
+    ],
+    "selection": "Across the five small-model protocols and one fixed three-checkpoint horizontal ensemble, require strict improvement over both published validation measures, then maximize validation mAP50-95. No weight or threshold search.",
+    "additional_candidate": "One fixed equal-vote ensemble: published original nano checkpoint at 320, follow-up nano checkpoint at 416, and new small checkpoint at 320; identity and horizontal views from each, six total views."
+  },
+  "published_validation": {
+    "mAP50": 0.8590821996146544,
+    "mAP50_95": 0.6074813425814123
+  },
+  "test_policy": "Evaluate test only after validation selection. This test split has already been examined in earlier work; any result is a reused benchmark comparison. Preserve all eight classes and all 478 test images.",
+  "target": {
+    "metric": "mAP50",
+    "value": 0.9,
+    "achieved": false
+  },
+  "test_evaluated": false,
+  "source": "https://docs.ultralytics.com/models/yolov8/",
+  "research_context": {
+    "dataset_paper": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13619565/",
+    "table": 6,
+    "reported_best_test_mAP50": 0.762,
+    "reported_YOLOv8s_test_mAP50": 0.73,
+    "interpretation": "The published benchmark does not establish that a larger model improves this dataset or that 90% is achievable. This run tests a different longer, balanced training configuration without changing the official test set."
+  },
+  "additional_exploratory_comparison": {
+    "method": "Frozen two-nano-checkpoint horizontal ensemble with class-preserving per-view NMS and fusion.",
+    "context": "Added to the final validation selection after this secondary validation-only probe improved both measures. The native-canvas probe failed the original two-metric rule and is not eligible.",
+    "validation_results_file": "classwise-result.json",
+    "selection": "Compare with the six prospective larger-model candidates by the same two-metric validation rule, choosing maximum validation mAP50-95; no test data used."
+  }
+}

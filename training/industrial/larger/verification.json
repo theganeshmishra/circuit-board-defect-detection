@@ -1,0 +1,44 @@
+{
+  "py39": {
+    "executed_cells": 13,
+    "in_order": true,
+    "errors": 0
+  },
+  "py312": {
+    "executed_cells": 13,
+    "in_order": true,
+    "errors": 0
+  },
+  "industrial_tests": {
+    "python312_passed": 14,
+    "python39_passed": 11,
+    "python39_skipped_training_checks": 3
+  },
+  "PKU_training_environment_tests_passed": 4,
+  "public_test_metrics_absolute_difference": {
+    "mAP50": 0.0,
+    "mAP50_95": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+  },
+  "test_images": 478,
+  "test_boxes": 547,
+  "test_reused": true,
+  "profile_sha256": "ee7d736154074d1a51d108ff934496a53681791c8700e8d110bbf5806d136c5f",
+  "model_sha256": [
+    "ef4f1ef55a792759b84ded8e15184e31b4f5dbd0a4e636b45e57afe6f12e6e2a",
+    "8defaabfdc7eb23bfc3d23f16f893045e9460e30341a9afb74638c71937cfcca",
+    "d9d59d3d12217e0ae3514477f0de4a63607460035424a67e764f1db4fb53c7a2"
+  ],
+  "larger_checkpoint_sha256": "0d286e488ed2daa9ce16e42e1f11ec6c99c12e067a74d199cabe8a18ee84e73f",
+  "notebook_sha256": "09db5f8a47475fb0b61646f82c0484d3bad2a3f57423375debd442c43542d423",
+  "notebook_bytes": 54121966,
+  "lossless_packing_all_model_hashes_verified": true,
+  "notebook_matches_public_core_functions": true,
+  "notebook_copies_identical": true,
+  "submission_main_files": 2,
+  "report_unchanged": true,
+  "report_sha256": "d8b4aa48547c5aa41d80d49cc3d1c7dc32ea50232001a2dfa6b70c381471c2ac",
+  "colab_interface_tested": false,
+  "scope": "Local notebook kernels were checked on Python 3.9.6 and 3.12.14. The VS Code and Colab interfaces were not re-tested for this release. Full industrial metrics use FP32; the notebook recomputes one-image inference with FP16 demo copies."
+}

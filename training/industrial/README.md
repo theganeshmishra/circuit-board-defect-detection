@@ -33,7 +33,7 @@ One invalid zero-height box was excluded from `val/5799_t_038.txt`. That image a
 
 ## Improved inference code
 
-The latest [two-checkpoint ensemble](fine-tune/) reaches **75.53% test mAP@0.50 and 54.50% mAP@0.50–0.95** on the reused benchmark. It combines the original detector with a validation-selected 15-epoch follow-up. The notebook demonstrates this version; the report remains the original baseline study.
+The latest [three-checkpoint profile](larger/) reaches **76.15% test mAP@0.50 and 55.58% mAP@0.50–0.95** on the reused benchmark, after a 60-epoch larger-model trial. The notebook demonstrates this profile; the report remains the original baseline study. The [previous two-checkpoint ensemble](fine-tune/) remains reproducible.
 
 
 The [multiview implementation](multiview/) improves the reused industrial benchmark from **72.77% to 74.22% mAP@0.50**, using the same checkpoint. It runs original and horizontally flipped views, reverses the image transformation and merges matching predictions. Validation selected this method before testing. The original single-view training evidence below remains the baseline. The report describes that earlier study.

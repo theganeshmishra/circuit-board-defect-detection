@@ -57,7 +57,7 @@ The separate DeepPCB detector and its original checkpoint remain in `../runs/tra
 
 Sources: [PKU dataset](https://robotics.pkusz.edu.cn/resources/datasetENG/), [TorchVision MobileNetV3](https://docs.pytorch.org/vision/stable/models/mobilenetv3.html), [OpenCV](https://docs.opencv.org/4.x/), [Ultralytics metrics implementation](https://github.com/ultralytics/ultralytics/blob/main/ultralytics/utils/metrics.py).
 
-## Recorded results
+## Original ROI experiment results
 
 The selected phase is `roi-cnn-refined`. Validation mAP@0.50 is 97.27%; held-out PKU test mAP@0.50 is **84.58%** on 100 images. DeepPCB's separately trained detector remains at **95.90%** on 500 official test images. **The 90% target is not met on both datasets.**
 
@@ -72,3 +72,8 @@ The selected phase is `roi-cnn-refined`. Validation mAP@0.50 is 97.27%; held-out
 Short-circuit defects have the weakest test performance. The 97.27% validation result came from one validation board and did not generalize to the two held-out designs. More epochs at the lower learning rate did not establish a 90% test result.
 
 The completed 20-epoch reference-assisted YOLO comparison scored **87.11% test mAP@0.50** (79.59% precision, 82.40% recall; mAP@0.50–0.95 46.15%). Its best validation mAP was 70.47%. This is reported as a comparison; model selection still uses validation scores. Its checkpoint, epoch history and log are in `yolo-comparison/`. Reproduce it after data preparation with `python reference_yolo.py --data reference-data --device mps --epochs 20`.
+
+
+## Later inference comparisons
+
+The [recorded inference trials](tta/) preserve the frozen YOLO checkpoint and all original splits. Class-adaptive augmentation reached **87.73% test mAP@0.50 / 45.63% mAP@0.50–0.95**, compared with the original YOLO result of 87.11% / 46.15%. Thus the best observed AP@0.50 increased, while stricter AP fell slightly. Uniform augmentation reached 85.83%; a further validation-selected box calibration fell to 70.45% on test and is rejected. The 90% target remains unmet. These are subsequent exploratory comparisons on an already-examined benchmark, not independent confirmation. Matching normal references are still required.
