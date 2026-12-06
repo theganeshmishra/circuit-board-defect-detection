@@ -37,7 +37,9 @@ A completed **60-epoch YOLOv8s trial** and validation-selected three-checkpoint 
 
 **The 90% target across all datasets remains unmet.** These official test sets were already examined in previous experiments. The latest values are reused benchmark comparisons, not fresh independent confirmation. More capacity or better validation scores did not guarantee better test results.
 
-The notebook keeps **13 code cells** and embeds the required model files using lossless packing. It restores and checks their exact bytes before inference; running it requires no model conversion or PyTorch. The report remains the earlier baseline study, following the request to focus on code.
+The notebook keeps **13 code cells**, with **378 visible code lines instead of 496 (24% shorter)**. Shared evaluation, model loading and suppression helpers replace repeated code. It implements only the selected horizontal ensemble; other experimental options remain in the training scripts. The original OpenCV threshold and area settings are frozen from development tuning, with [the tuning evidence preserved](training/opencv-settings.json), so Run All does not repeat that search.
+
+It embeds the required model files using lossless packing. It restores and checks their exact bytes before inference; running it requires no model conversion or PyTorch. The report remains the earlier baseline study, following the request to focus on code.
 
 ## Measured results
 

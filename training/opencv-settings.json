@@ -1,0 +1,122 @@
+{
+  "dataset": "DeepPCB pinned revision 08e98c4db5922613fb97176eb3d6497d48260cb1",
+  "development_pairs": 1000,
+  "test_pairs": 500,
+  "selected_threshold": 100,
+  "selected_minimum_area": 128,
+  "selection": "Maximum development F1; threshold first, then minimum area. Test never selects these settings.",
+  "rows": [
+    {
+      "threshold": 25,
+      "minimum_area": 1,
+      "tp": 923,
+      "fp": 630406,
+      "fn": 5950,
+      "precision": 0.0014619952512873635,
+      "recall": 0.13429361268732723,
+      "f1": 0.002892501120334941
+    },
+    {
+      "threshold": 50,
+      "minimum_area": 1,
+      "tp": 892,
+      "fp": 472617,
+      "fn": 5981,
+      "precision": 0.0018838079107260897,
+      "recall": 0.1297832096609923,
+      "f1": 0.003713711171525994
+    },
+    {
+      "threshold": 100,
+      "minimum_area": 1,
+      "tp": 892,
+      "fp": 472075,
+      "fn": 5981,
+      "precision": 0.0018859666742077144,
+      "recall": 0.1297832096609923,
+      "f1": 0.0037179059686562187
+    },
+    {
+      "threshold": 150,
+      "minimum_area": 1,
+      "tp": 892,
+      "fp": 472076,
+      "fn": 5981,
+      "precision": 0.0018859626866933915,
+      "recall": 0.1297832096609923,
+      "f1": 0.0037178982204521915
+    },
+    {
+      "threshold": 200,
+      "minimum_area": 1,
+      "tp": 892,
+      "fp": 472078,
+      "fn": 5981,
+      "precision": 0.0018859547117153308,
+      "recall": 0.1297832096609923,
+      "f1": 0.003717882724141021
+    },
+    {
+      "threshold": 100,
+      "minimum_area": 4,
+      "tp": 892,
+      "fp": 159073,
+      "fn": 5981,
+      "precision": 0.00557621979808083,
+      "recall": 0.1297832096609923,
+      "f1": 0.01069300758819933
+    },
+    {
+      "threshold": 100,
+      "minimum_area": 8,
+      "tp": 892,
+      "fp": 93278,
+      "fn": 5981,
+      "precision": 0.009472231071466497,
+      "recall": 0.1297832096609923,
+      "f1": 0.017655849489821164
+    },
+    {
+      "threshold": 100,
+      "minimum_area": 16,
+      "tp": 892,
+      "fp": 58887,
+      "fn": 5981,
+      "precision": 0.014921627996453603,
+      "recall": 0.1297832096609923,
+      "f1": 0.026765888495469004
+    },
+    {
+      "threshold": 100,
+      "minimum_area": 32,
+      "tp": 888,
+      "fp": 36194,
+      "fn": 5985,
+      "precision": 0.02394692842888733,
+      "recall": 0.12920122217372326,
+      "f1": 0.04040495961779092
+    },
+    {
+      "threshold": 100,
+      "minimum_area": 64,
+      "tp": 868,
+      "fp": 20035,
+      "fn": 6005,
+      "precision": 0.04152513993206717,
+      "recall": 0.12629128473737813,
+      "f1": 0.0625
+    },
+    {
+      "threshold": 100,
+      "minimum_area": 128,
+      "tp": 746,
+      "fp": 9708,
+      "fn": 6127,
+      "precision": 0.07136024488234169,
+      "recall": 0.10854066637567292,
+      "f1": 0.08610838575633405
+    }
+  ],
+  "source_commit": "995ee1789b7bc8af04c6bb69b98247b8021bf05c",
+  "note": "These are the actual saved development results from the previously executed notebook. The simplified notebook uses the frozen settings instead of repeating tuning on every Run All."
+}

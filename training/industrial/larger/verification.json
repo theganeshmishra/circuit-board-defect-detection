@@ -31,14 +31,28 @@
     "d9d59d3d12217e0ae3514477f0de4a63607460035424a67e764f1db4fb53c7a2"
   ],
   "larger_checkpoint_sha256": "0d286e488ed2daa9ce16e42e1f11ec6c99c12e067a74d199cabe8a18ee84e73f",
-  "notebook_sha256": "09db5f8a47475fb0b61646f82c0484d3bad2a3f57423375debd442c43542d423",
-  "notebook_bytes": 54121966,
+  "notebook_sha256": "9cd1fc436fb9ffedfc16fa151ded15b5aea694ccccb2c55e7ae05382c80c95a2",
+  "notebook_bytes": 54112034,
   "lossless_packing_all_model_hashes_verified": true,
-  "notebook_matches_public_core_functions": true,
   "notebook_copies_identical": true,
   "submission_main_files": 2,
   "report_unchanged": true,
   "report_sha256": "d8b4aa48547c5aa41d80d49cc3d1c7dc32ea50232001a2dfa6b70c381471c2ac",
   "colab_interface_tested": false,
-  "scope": "Local notebook kernels were checked on Python 3.9.6 and 3.12.14. The VS Code and Colab interfaces were not re-tested for this release. Full industrial metrics use FP32; the notebook recomputes one-image inference with FP16 demo copies."
+  "scope": "Local notebook kernels were checked on Python 3.9.6 and 3.12.14. All 500 DeepPCB test pairs were rerun. The simplified horizontal ensemble was compared with the previous implementation on 16 validation crops using the embedded FP16 models; predictions were identical. The VS Code and Colab interfaces were not tested. Full industrial metrics remain the unchanged FP32 benchmark; the notebook recomputes one-image inference using FP16 demo copies.",
+  "notebook_specialized_for_fixed_horizontal_profile": true,
+  "cleanup_equivalence": {
+    "validation_images": 16,
+    "detections_compared": 20,
+    "maximum_absolute_difference": 0,
+    "absolute_tolerance": 1e-05,
+    "test_data_used": false,
+    "empty_detections_checked": true
+  },
+  "notebook_cleanup": {
+    "before": 496,
+    "after": 378,
+    "reduction_percent": 23.8
+  },
+  "classical_and_published_comparison_results_unchanged": true
 }
