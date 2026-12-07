@@ -58,7 +58,7 @@
   "embedded_models": 1,
   "notebook_copies_identical": true,
   "report_unchanged": false,
-  "report_sha256": "b9c7707449817f390d04c96a3b5e4df60b629b76e0a24b14d5171e53eac2244f",
+  "report_sha256": "005862f9e1996d8e84763baaf0382b1104b915ab661a9199b6e743b066e7d711",
   "test_reused": true,
   "scope": "Final report and notebook both cover DeepPCB only. Both local kernels executed all 12 code cells in order on all 3000 paired files. Official 500-image detection AP is separate from the all-file binary accuracy and all-defective-image AP diagnostics, which include training and validation data. Normal references have a separate false-alarm measure. Both Python versions passed 10 unit tests. VS Code and Colab interfaces were not directly tested. The report was rendered and all 17 pages visually checked; its four figures match the final executed notebook.",
   "diagnostic_contains_training_images": true,
@@ -106,5 +106,12 @@
     "contains_training_and_validation_images": true,
     "independent_held_out_accuracy": false,
     "rule": "Any detection above confidence 0.25 flags a file defective. This metric does not assess defect class or box overlap."
+  },
+  "report_toc": {
+    "type": "Populated Word TOC field",
+    "page": 3,
+    "entries": 15,
+    "internal_links_verified": true,
+    "page_numbers_verified_against_render": true
   }
 }
