@@ -50,17 +50,17 @@
     "py39_passed": 10,
     "py312_passed": 10
   },
-  "notebook_sha256": "0c98dd1dc03d68fe13e804288d73f3351d0000bef2049e52471d6cb5b049d02b",
-  "notebook_bytes": 14407162,
+  "notebook_sha256": "923a1ef0a490e265c9ffef717f24239bf9aa72afda8ad30dd45f967840a14544",
+  "notebook_bytes": 14407387,
   "visible_code_lines": 345,
-  "previous_visible_code_lines": 354,
+  "previous_visible_code_lines": 345,
   "original_visible_code_lines": 496,
   "embedded_models": 1,
   "notebook_copies_identical": true,
   "report_unchanged": false,
-  "report_sha256": "63367c88c5cc587a737c7b6715ebbcb82d058d8c84989cb170f55d93ad4b295b",
+  "report_sha256": "7617e7654168ff4ca3eabb3538557182891dad296b68cd54ca5509f128be4cde",
   "test_reused": true,
-  "scope": "The single DeepPCB notebook is organized into 20 focused code cells with numbered headings. Its ordered executable statements and model data are identical to the previous 12-cell version. Both local Python kernels executed all 20 cells in order on 3000 paired files and passed 10 tests. Metrics and all four figures match the previous version. The report updates only three cell-count statements; it remains 17 pages and its TOC page is unchanged. The two changed page images were visually reviewed; all other page images match the previously reviewed report. VS Code and Colab interfaces were not directly tested.",
+  "scope": "Corrected three rubric-review findings: removed the ineffective post-dilation cutoff, fixed setup-cell instructions and report grammar, and clarified how the baseline filters area. Both local Python kernels reran all 20 cells in order on 3000 paired files and passed 10 tests. Metrics and all four figures match the previous version. The report remains 17 pages with an unchanged TOC. Changed page images 5 and 8 were visually reviewed; all other pages match the previously reviewed report. VS Code and Colab interfaces were not directly tested.",
   "diagnostic_contains_training_images": true,
   "all_images_diagnostic_mAP50": 0.9790101245980839,
   "processed_image_files": 3000,
@@ -127,10 +127,10 @@
     },
     "report_including_toc_unchanged": false,
     "notebook_metric_helpers_covered_by_unit_tests": true,
-    "report_change_scope": "Only the three code-cell counts were changed from 12 to 20; TOC, metrics, methods and remaining content are unchanged."
+    "report_change_scope": "Corrected grammar, clarified baseline filtering and documented removal of the ineffective post-dilation cutoff. Metrics and TOC are unchanged."
   },
   "code_cells": 20,
-  "previous_code_cells": 12,
+  "previous_code_cells": 20,
   "cell_structure": {
     "code_cells": 20,
     "numbered_headings": [
@@ -155,9 +155,21 @@
       19,
       20
     ],
-    "ordered_executable_statements_unchanged": true,
+    "ordered_executable_statements_unchanged": false,
     "embedded_model_unchanged": true,
     "four_figures_unchanged": true
   },
-  "report_execution_count_references_updated": true
+  "report_execution_count_references_updated": true,
+  "rubric_review_corrections": {
+    "ineffective_cutoff_removed": true,
+    "first_two_setup_cells_wording_corrected": true,
+    "standalone_grammar_corrected": true,
+    "single_mismatch_dilated_area": 289,
+    "registered_F1_percent_preserved": 73.0,
+    "all_other_code_cells_unchanged": true,
+    "last_changed_report_pages_visually_reviewed": [
+      5,
+      8
+    ]
+  }
 }
