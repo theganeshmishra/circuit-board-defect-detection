@@ -11,7 +11,9 @@
     "in_order": true,
     "errors": 0,
     "displayed_mAP50_percent": 95.97,
-    "displayed_mAP50_95_percent": 69.96
+    "displayed_mAP50_95_percent": 69.96,
+    "binary_image_accuracy": 0.853,
+    "correctly_classified_files": 2559
   },
   "py312": {
     "processed_image_files": 3000,
@@ -25,7 +27,9 @@
     "in_order": true,
     "errors": 0,
     "displayed_mAP50_percent": 95.97,
-    "displayed_mAP50_95_percent": 69.96
+    "displayed_mAP50_95_percent": 69.96,
+    "binary_image_accuracy": 0.853,
+    "correctly_classified_files": 2559
   },
   "dataset": "DeepPCB only",
   "test_images": 500,
@@ -46,17 +50,17 @@
     "py39_passed": 10,
     "py312_passed": 10
   },
-  "notebook_sha256": "a2cbb55097a45d6ca2856cd5891403486e2c877c5a23df7b24fe834a25148800",
-  "notebook_bytes": 14398811,
-  "visible_code_lines": 336,
+  "notebook_sha256": "c8a67ecdd10674a70e5f99aa7d9e87856d4885856c59f57a56ffc7303739f67d",
+  "notebook_bytes": 14400576,
+  "visible_code_lines": 340,
   "previous_visible_code_lines": 378,
   "original_visible_code_lines": 496,
   "embedded_models": 1,
   "notebook_copies_identical": true,
-  "report_unchanged": true,
-  "report_sha256": "d8b4aa48547c5aa41d80d49cc3d1c7dc32ea50232001a2dfa6b70c381471c2ac",
+  "report_unchanged": false,
+  "report_sha256": "b9c7707449817f390d04c96a3b5e4df60b629b76e0a24b14d5171e53eac2244f",
   "test_reused": true,
-  "scope": "Both local kernels processed all 3000 paired files: 1500 defective images and 1500 normal references. Official 500-image test AP is separate from the all-defective-image diagnostic, which includes 800 training and 200 validation images. Normal references use a separate false-alarm measure. Colab and VS Code interfaces were not tested. Markdown explanations were updated after execution without changing code. The report retains the earlier broader study. Extra PCB-IND work was stopped and archived locally after the user selected DeepPCB.",
+  "scope": "Final report and notebook both cover DeepPCB only. Both local kernels executed all 12 code cells in order on all 3000 paired files. Official 500-image detection AP is separate from the all-file binary accuracy and all-defective-image AP diagnostics, which include training and validation data. Normal references have a separate false-alarm measure. Both Python versions passed 10 unit tests. VS Code and Colab interfaces were not directly tested. The report was rendered and all 17 pages visually checked; its four figures match the final executed notebook.",
   "diagnostic_contains_training_images": true,
   "all_images_diagnostic_mAP50": 0.9790101245980839,
   "processed_image_files": 3000,
@@ -69,5 +73,38 @@
     "images_with_alarms": 441,
     "false_alarm_image_rate": 0.294,
     "predicted_boxes": 773
+  },
+  "report_aligned_to_current_notebook": true,
+  "report_rendered_pages": 17,
+  "report_figures": 4,
+  "report_tables": 7,
+  "report_references": 12,
+  "report_all_pages_visually_reviewed": true,
+  "rubric_criteria_addressed": [
+    "A1",
+    "A2",
+    "A3",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "C1",
+    "C2",
+    "C3",
+    "C4"
+  ],
+  "binary_image_diagnostic": {
+    "confidence": 0.25,
+    "images": 3000,
+    "true_positive_defective_images": 1500,
+    "false_negative_defective_images": 0,
+    "true_negative_normal_images": 1059,
+    "false_positive_normal_images": 441,
+    "correctly_classified_files": 2559,
+    "accuracy": 0.853,
+    "contains_training_and_validation_images": true,
+    "independent_held_out_accuracy": false,
+    "rule": "Any detection above confidence 0.25 flags a file defective. This metric does not assess defect class or box overlap."
   }
 }

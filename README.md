@@ -10,9 +10,9 @@ The main project uses **one dataset: DeepPCB**. It compares a reference-based Op
 - [Jupyter notebook](Circuit%20Board%20Defect%20Detection.ipynb)
 - [Project report](Circuit%20Board%20Defect%20Detection%20Report.docx)
 
-The report retains the earlier broader study; this update focuses the notebook and its code on DeepPCB.
+The report and notebook are aligned to the same DeepPCB study. The report covers the rubric criteria, evaluates sources, explains the OpenCV methods and discusses the measured limitations.
 
-The notebook is self-contained: it embeds our FP32 model and training history. **12 code cells**, **336 visible code lines**, approximately **13.7 MiB**. It processes **all 3,000 image files: 1,500 defective images and 1,500 normal references**, and separately recomputes the **official 500-image test score**, rather than displaying a cached neural-network score. The all-image diagnostic includes training and validation images. No PyTorch or model conversion is required to run it.
+The notebook is self-contained: it embeds our FP32 model and training history. **12 code cells**, **340 visible code lines**, approximately **13.7 MiB**. It processes **all 3,000 image files: 1,500 defective images and 1,500 normal references**, and separately recomputes the **official 500-image test score**, rather than displaying a cached neural-network score. The all-image diagnostic includes training and validation images. No PyTorch or model conversion is required to run it.
 
 ## Run
 
@@ -31,11 +31,12 @@ jupyter notebook
 
 ## Data and measured results
 
-DeepPCB contains **1,500 original image pairs** and six defect classes. Our neural model used **800 training / 200 validation / 500 official test images**. The classical OpenCV settings were selected from the 1,000 development pairs; test images never select settings.
+DeepPCB contains **1,500 original image pairs** and six defect classes. Our neural model used **800 training / 200 validation / 500 official test images**. The classical OpenCV settings were selected from the 1,000 development pairs; this rerun uses frozen settings. The test set has been examined during earlier project work, as disclosed below.
 
 - Registered OpenCV baseline: **73.00% localization F1**, class-agnostic IoU ≥ 0.33.
 - Our model, refreshed OpenCV FP32 evaluation: **95.97% mAP50 / 69.96% mAP50–95**, on **all 500 test images / 3,140 boxes**, with all six classes included.
-- The notebook also computes our model's localization precision, recall and F1 using the same matching rule as the classical baseline.
+- Our model under the shared localization rule: **86.31% precision / 96.82% recall / 91.26% F1**.
+- Binary image-level accuracy: **85.30% (2,559 / 3,000 files)** at confidence 0.25. All 1,500 defective files were flagged; 1,059 normal references were left clear. This diagnostic includes training and validation files and does not assess defect class or box fit.
 
 **The model processes 3,000 files from 1,500 pairs.** The official detection test contains 500 defective images. The other 1,000 defective images include 800 training and 200 validation images. Both files in every pair pass through the model, giving **3,000 processed files**. Normal references receive a separate false-alarm check at confidence 0.25. These are paired files, not 3,000 independent board designs. The combined defective-image diagnostic score is not held-out test performance; the separate 500-image result is the test result. No image flips or repeated copies are counted as new independent images.
 
@@ -82,5 +83,7 @@ Earlier PKU and PCB-IND studies remain under `training/reference-assisted/` and 
 - [OpenCV documentation](https://docs.opencv.org/4.x/)
 - [Ultralytics YOLOv8](https://docs.ultralytics.com/models/yolov8/) and [metrics reference](https://docs.ultralytics.com/reference/utils/metrics/)
 - [Szeliski's computer-vision textbook](https://szeliski.org/Book/)
+- [Petkov and Ivanova's PCB inspection review](https://doi.org/10.11591/eei.v13i4.7601)
+- [OMRON PCB inspection industry context](https://industrial.omron.eu/en/industries/automotive-electric-vehicle-manufacturing/adas-ecu-and-electronics/pcb-inspection)
 
 Ultralytics code and derivatives retain their applicable AGPL-3.0 terms; datasets, other libraries and general initialization weights have their own terms. The project cites the original sources and does not claim their work as the group's contribution.
