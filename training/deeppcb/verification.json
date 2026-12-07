@@ -50,17 +50,17 @@
     "py39_passed": 10,
     "py312_passed": 10
   },
-  "notebook_sha256": "c8a67ecdd10674a70e5f99aa7d9e87856d4885856c59f57a56ffc7303739f67d",
-  "notebook_bytes": 14400576,
-  "visible_code_lines": 340,
-  "previous_visible_code_lines": 378,
+  "notebook_sha256": "f5841f67dfb406a4b38fffbca083b4cdc0ea09776e984641f0a1ff2285358718",
+  "notebook_bytes": 14403457,
+  "visible_code_lines": 354,
+  "previous_visible_code_lines": 340,
   "original_visible_code_lines": 496,
   "embedded_models": 1,
   "notebook_copies_identical": true,
-  "report_unchanged": false,
+  "report_unchanged": true,
   "report_sha256": "005862f9e1996d8e84763baaf0382b1104b915ab661a9199b6e743b066e7d711",
   "test_reused": true,
-  "scope": "Final report and notebook both cover DeepPCB only. Both local kernels executed all 12 code cells in order on all 3000 paired files. Official 500-image detection AP is separate from the all-file binary accuracy and all-defective-image AP diagnostics, which include training and validation data. Normal references have a separate false-alarm measure. Both Python versions passed 10 unit tests. VS Code and Colab interfaces were not directly tested. The report was rendered and all 17 pages visually checked; its four figures match the final executed notebook.",
+  "scope": "The simplified notebook runs the same DeepPCB model and evaluation protocols. Both local Python kernels executed all 12 code cells in order on 3000 paired files and passed 10 unit tests. Official 500-image AP, all-file binary accuracy and the all-defective-image diagnostic remain separate. A refactor regression check matched the earlier arithmetic, saved 500-image predictions and six live model outputs exactly. The report including its linked TOC is unchanged, and its four figures match this executed notebook. VS Code and Colab interfaces were not directly tested.",
   "diagnostic_contains_training_images": true,
   "all_images_diagnostic_mAP50": 0.9790101245980839,
   "processed_image_files": 3000,
@@ -113,5 +113,19 @@
     "entries": 15,
     "internal_links_verified": true,
     "page_numbers_verified_against_render": true
+  },
+  "cleanup": {
+    "descriptive_names": true,
+    "linear_image_evaluation_loop": true,
+    "one_minute_explanation_in_notebook": true,
+    "reference_math_unchanged": true,
+    "regression_comparison": {
+      "cached_official_test_images": 500,
+      "live_inference_images": 6,
+      "exact_output_agreement": true,
+      "overlap_empty_input_cases_checked": true
+    },
+    "report_including_toc_unchanged": true,
+    "notebook_metric_helpers_covered_by_unit_tests": true
   }
 }

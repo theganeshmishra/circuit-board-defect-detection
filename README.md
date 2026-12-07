@@ -12,7 +12,7 @@ The main project uses **one dataset: DeepPCB**. It compares a reference-based Op
 
 The report and notebook are aligned to the same DeepPCB study. The report covers the rubric criteria, evaluates sources, explains the OpenCV methods and discusses the measured limitations.
 
-The notebook is self-contained: it embeds our FP32 model and training history. **12 code cells**, **340 visible code lines**, approximately **13.7 MiB**. It processes **all 3,000 image files: 1,500 defective images and 1,500 normal references**, and separately recomputes the **official 500-image test score**, rather than displaying a cached neural-network score. The all-image diagnostic includes training and validation images. No PyTorch or model conversion is required to run it.
+The notebook is self-contained: it embeds our FP32 model and training history. **12 code cells**, **354 visible code lines**, approximately **13.7 MiB**. It processes **all 3,000 image files: 1,500 defective images and 1,500 normal references**, and separately recomputes the **official 500-image test score**, rather than displaying a cached neural-network score. The all-image diagnostic includes training and validation images. No PyTorch or model conversion is required to run it.
 
 ## Run
 
@@ -28,6 +28,10 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 jupyter notebook
 ```
+
+## Explain the notebook
+
+Follow the same sequence as the numbered sections: **load pairs → find differences → align images → run our model → evaluate → inspect results**. The notebook includes short **What to explain** notes and a **one-minute explanation**. Descriptive names distinguish development pairs, test pairs, label boxes and the model's confidence threshold. Evaluation helpers keep box matching and AP calculation separate from the main image loop.
 
 ## Data and measured results
 
