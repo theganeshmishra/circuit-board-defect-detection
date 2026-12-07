@@ -1,0 +1,69 @@
+{
+  "split": "all",
+  "model_sha256": "80faf5522cd9b80d4ec13f5ae51a92e1cfd9fdf380b95df93e95ea569c69199f",
+  "contains_training_images": true,
+  "official_test_subset_reused": true,
+  "exposure_counts": {
+    "training": 800,
+    "validation": 200,
+    "official_test": 500
+  },
+  "scope": "All-image diagnostic includes training and validation data; not a held-out test score.",
+  "processed_image_files": 3000,
+  "defective_images_evaluated": 1500,
+  "normal_reference_diagnostics": {
+    "images": 1500,
+    "confidence": 0.25,
+    "images_with_alarms": 441,
+    "false_alarm_image_rate": 0.294,
+    "predicted_boxes": 773
+  },
+  "metric_scope": "AP applies to defective images only. Normal references use a separate false-alarm check at confidence 0.25. Paired files are not independent board designs.",
+  "defective_images_mAP50": 0.9790101245980839,
+  "defective_images_mAP50_95": 0.7272593391229989,
+  "defective_image_per_class": [
+    {
+      "id": 0,
+      "name": "open",
+      "diagnostic_boxes": 1942,
+      "AP50": 0.9857769859974389,
+      "AP50_95": 0.6684784218213292
+    },
+    {
+      "id": 1,
+      "name": "short",
+      "diagnostic_boxes": 1506,
+      "AP50": 0.9508534796800434,
+      "AP50_95": 0.6286054605550246
+    },
+    {
+      "id": 2,
+      "name": "mousebite",
+      "diagnostic_boxes": 1965,
+      "AP50": 0.977178373449697,
+      "AP50_95": 0.7115250281827004
+    },
+    {
+      "id": 3,
+      "name": "spur",
+      "diagnostic_boxes": 1625,
+      "AP50": 0.9815619219049853,
+      "AP50_95": 0.7023222449319582
+    },
+    {
+      "id": 4,
+      "name": "copper",
+      "diagnostic_boxes": 1474,
+      "AP50": 0.9918107204840332,
+      "AP50_95": 0.850655937310292
+    },
+    {
+      "id": 5,
+      "name": "pin-hole",
+      "diagnostic_boxes": 1501,
+      "AP50": 0.9868792660723046,
+      "AP50_95": 0.8019689419366897
+    }
+  ],
+  "defective_annotated_boxes": 10013
+}

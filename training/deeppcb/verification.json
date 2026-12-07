@@ -1,7 +1,11 @@
 {
   "py39": {
-    "model_inference_images": 1500,
+    "processed_image_files": 3000,
+    "defective_images": 1500,
+    "normal_reference_images": 1500,
     "official_test_images": 500,
+    "normal_reference_images_with_alarms": 441,
+    "normal_reference_false_alarm_image_rate": 0.294,
     "diagnostic_mAP50_percent": 97.9,
     "executed_cells": 12,
     "in_order": true,
@@ -10,8 +14,12 @@
     "displayed_mAP50_95_percent": 69.96
   },
   "py312": {
-    "model_inference_images": 1500,
+    "processed_image_files": 3000,
+    "defective_images": 1500,
+    "normal_reference_images": 1500,
     "official_test_images": 500,
+    "normal_reference_images_with_alarms": 441,
+    "normal_reference_false_alarm_image_rate": 0.294,
     "diagnostic_mAP50_percent": 97.9,
     "executed_cells": 12,
     "in_order": true,
@@ -35,12 +43,12 @@
   },
   "AP_formula_parity_checked_on_official_500_prediction_set": true,
   "unit_tests": {
-    "py39_passed": 8,
-    "py312_passed": 8
+    "py39_passed": 10,
+    "py312_passed": 10
   },
-  "notebook_sha256": "78356fca6b60278ee890fcc5fa679fcdf20aef838b02717c4c0a13997419cc4a",
-  "notebook_bytes": 14396925,
-  "visible_code_lines": 329,
+  "notebook_sha256": "a2cbb55097a45d6ca2856cd5891403486e2c877c5a23df7b24fe834a25148800",
+  "notebook_bytes": 14398811,
+  "visible_code_lines": 336,
   "previous_visible_code_lines": 378,
   "original_visible_code_lines": 496,
   "embedded_models": 1,
@@ -48,8 +56,18 @@
   "report_unchanged": true,
   "report_sha256": "d8b4aa48547c5aa41d80d49cc3d1c7dc32ea50232001a2dfa6b70c381471c2ac",
   "test_reused": true,
-  "scope": "Both local kernels processed all 1500 defective images and separately evaluated the official 500-image test. The all-image diagnostic includes 800 training and 200 validation images. Colab and VS Code interfaces were not tested. The report retains the earlier broader study. Additional PCB-IND work was stopped and archived locally after the user selected DeepPCB.",
-  "model_inference_images": 1500,
+  "scope": "Both local kernels processed all 3000 paired files: 1500 defective images and 1500 normal references. Official 500-image test AP is separate from the all-defective-image diagnostic, which includes 800 training and 200 validation images. Normal references use a separate false-alarm measure. Colab and VS Code interfaces were not tested. Markdown explanations were updated after execution without changing code. The report retains the earlier broader study. Extra PCB-IND work was stopped and archived locally after the user selected DeepPCB.",
   "diagnostic_contains_training_images": true,
-  "all_images_diagnostic_mAP50": 0.9790101245980839
+  "all_images_diagnostic_mAP50": 0.9790101245980839,
+  "processed_image_files": 3000,
+  "defective_images": 1500,
+  "normal_reference_images": 1500,
+  "split_unit": "Defective images; paired references are not additional independent board designs.",
+  "normal_reference_diagnostics": {
+    "images": 1500,
+    "confidence": 0.25,
+    "images_with_alarms": 441,
+    "false_alarm_image_rate": 0.294,
+    "predicted_boxes": 773
+  }
 }

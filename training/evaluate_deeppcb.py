@@ -7,7 +7,7 @@ from urllib.request import urlretrieve
 from zipfile import ZipFile
 import cv2 as cv
 import numpy as np
-from deeppcb_detector import NAMES, predict, match_detections, average_precision
+from deeppcb_detector import NAMES, predict, match_detections, average_precision, reference_statistics
 
 
 def read_samples(archive, prefix, split):
@@ -33,10 +33,15 @@ if __name__ == '__main__':
     parser.add_argument('--archive', type=Path, default=here.parent/'DeepPCB-data.zip')
     parser.add_argument('--split', choices=['test', 'all'], default='test',
                         help='All is a diagnostic containing training and validation images.')
+    parser.add_argument('--include-references', action='store_true',
+                        help='Also run the model on the normal image in every selected pair.')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     if args.output is None:
-        args.output = Path('deeppcb-evaluation.json' if args.split == 'test' else 'deeppcb-all-images-diagnostic.json')
+        filename = 'deeppcb-evaluation.json' if args.split == 'test' else 'deeppcb-all-images-diagnostic.json'
+        if args.include_references:
+            filename = f'deeppcb-{args.split}-pairs-diagnostic.json'
+        args.output = Path(filename)
     revision = '08e98c4db5922613fb97176eb3d6497d48260cb1'
     if not args.archive.exists():
         partial = args.archive.with_suffix('.download')
@@ -46,6 +51,7 @@ if __name__ == '__main__':
     cv.setNumThreads(2)
     net = cv.dnn.readNetFromONNX(str(args.model))
     hits, confidence, predicted, targets = [], [], [], []
+    reference_counts = []
     with ZipFile(args.archive) as archive:
         samples = read_samples(archive, prefix, args.split)
         for index, (image, label) in enumerate(samples, 1):
@@ -56,8 +62,12 @@ if __name__ == '__main__':
             detections = predict(tested, net)
             hits.extend(match_detections(detections, truth, classes))
             confidence.extend(detections[:, 4]); predicted.extend(detections[:, 5]); targets.extend(classes)
+            if args.include_references:
+                reference = cv.imdecode(np.frombuffer(archive.read(prefix+image[:-4]+'_temp.jpg'), np.uint8), cv.IMREAD_GRAYSCALE)
+                reference_counts.append(len(predict(reference, net, .25)))
             if index % 100 == 0:
-                print('Evaluated', index, 'of', len(samples), 'images', flush=True)
+                multiplier = 2 if args.include_references else 1
+                print('Processed', index*multiplier, 'of', len(samples)*multiplier, 'image files', flush=True)
     targets = np.asarray(targets)
     ap = average_precision(np.asarray(hits).reshape(-1, 10), np.asarray(confidence), np.asarray(predicted), targets)
     result = {'split': args.split, 'evaluated_images': len(samples), 'evaluated_boxes': len(targets),
@@ -72,6 +82,16 @@ if __name__ == '__main__':
         result.update(contains_training_images=True, official_test_subset_reused=True,
                       exposure_counts={'training': 800, 'validation': 200, 'official_test': 500},
                       scope='All-image diagnostic includes training and validation data; not a held-out test score.')
+    result['processed_image_files'] = len(samples)+len(reference_counts)
+    result['defective_images_evaluated'] = len(samples)
+    if args.include_references:
+        result['normal_reference_diagnostics'] = reference_statistics(reference_counts)
+        result['defective_images_mAP50'] = result.pop('mAP50')
+        result['defective_images_mAP50_95'] = result.pop('mAP50_95')
+        result['defective_image_per_class'] = result.pop('per_class')
+        result['defective_annotated_boxes'] = result.pop('evaluated_boxes')
+        result.pop('evaluated_images')
+        result['metric_scope'] = 'AP applies to defective images only. Normal references use a separate false-alarm check at confidence 0.25. Paired files are not independent board designs.'
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2)+'\n')
     print(json.dumps(result, indent=2))

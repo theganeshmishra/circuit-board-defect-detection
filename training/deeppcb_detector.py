@@ -9,6 +9,17 @@ NAMES = ['open', 'short', 'mousebite', 'spur', 'copper', 'pin-hole']
 IOU_LEVELS = np.linspace(.5, .95, 10, dtype=np.float32)
 
 
+def reference_statistics(box_counts):
+    """Summarize false alarms on the dataset's defect-free reference images."""
+    counts = np.asarray(box_counts, dtype=int)
+    if counts.ndim != 1 or not len(counts) or (counts < 0).any():
+        raise ValueError('Expected nonnegative box counts for at least one reference image.')
+    return {'images': len(counts), 'confidence': .25,
+            'images_with_alarms': int((counts > 0).sum()),
+            'false_alarm_image_rate': float((counts > 0).mean()),
+            'predicted_boxes': int(counts.sum())}
+
+
 def box_iou(a, b):
     a, b = np.asarray(a, np.float32), np.asarray(b, np.float32)
     intersection = np.maximum(0, np.minimum(a[:, None, 2:], b[None, :, 2:])-

@@ -1,7 +1,7 @@
 """Check one-to-one class matching, empty detections and AP boundaries."""
 import unittest
 import numpy as np
-from deeppcb_detector import match_detections, average_precision
+from deeppcb_detector import match_detections, average_precision, reference_statistics
 
 
 class DeepPCBTests(unittest.TestCase):
@@ -24,6 +24,18 @@ class DeepPCBTests(unittest.TestCase):
         classes = np.arange(6)
         ap = average_precision(np.ones((6, 10), bool), np.full(6, .9), classes, classes)
         np.testing.assert_allclose(ap, .995, atol=1e-12)
+
+    def test_normal_reference_alarms_use_an_image_rate(self):
+        result = reference_statistics([0, 2, 0, 1])
+        self.assertEqual(result['images'], 4)
+        self.assertEqual(result['images_with_alarms'], 2)
+        self.assertEqual(result['predicted_boxes'], 3)
+        self.assertEqual(result['false_alarm_image_rate'], .5)
+
+    def test_normal_reference_statistics_reject_invalid_counts(self):
+        for counts in [[], [-1], [[0, 1]]]:
+            with self.subTest(counts=counts), self.assertRaises(ValueError):
+                reference_statistics(counts)
 
 
 if __name__ == '__main__':
