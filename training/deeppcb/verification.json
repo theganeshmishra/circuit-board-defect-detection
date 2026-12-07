@@ -50,8 +50,8 @@
     "py39_passed": 10,
     "py312_passed": 10
   },
-  "notebook_sha256": "923a1ef0a490e265c9ffef717f24239bf9aa72afda8ad30dd45f967840a14544",
-  "notebook_bytes": 14407387,
+  "notebook_sha256": "733243c5da2aaa61609962c1ab4b6a79dbae4cb651b25b8bfc6a16fcc7c48aee",
+  "notebook_bytes": 14438071,
   "visible_code_lines": 345,
   "previous_visible_code_lines": 345,
   "original_visible_code_lines": 496,
@@ -60,7 +60,7 @@
   "report_unchanged": false,
   "report_sha256": "7617e7654168ff4ca3eabb3538557182891dad296b68cd54ca5509f128be4cde",
   "test_reused": true,
-  "scope": "Corrected three rubric-review findings: removed the ineffective post-dilation cutoff, fixed setup-cell instructions and report grammar, and clarified how the baseline filters area. Both local Python kernels reran all 20 cells in order on 3000 paired files and passed 10 tests. Metrics and all four figures match the previous version. The report remains 17 pages with an unchanged TOC. Changed page images 5 and 8 were visually reviewed; all other pages match the previously reviewed report. VS Code and Colab interfaces were not directly tested.",
+  "scope": "Corrected three rubric-review findings: removed the ineffective post-dilation cutoff, fixed setup-cell instructions and report grammar, and clarified how the baseline filters area. Both local Python kernels reran all 20 cells in order on 3000 paired files and passed 10 tests. Metrics and all four figures match the previous version. The report remains 17 pages with an unchanged TOC. Changed page images 5 and 8 were visually reviewed; all other pages match the previously reviewed report. That earlier verification did not directly test the application interfaces. A subsequent fresh VS Code Run All passed on 7 December 2026; see vscode_ui_run. Colab remains unverified.",
   "diagnostic_contains_training_images": true,
   "all_images_diagnostic_mAP50": 0.9790101245980839,
   "processed_image_files": 3000,
@@ -171,5 +171,21 @@
       5,
       8
     ]
+  },
+  "vscode_ui_run": {
+    "date": "2026-12-07",
+    "python": "3.12.16",
+    "opencv": "4.13.0",
+    "kernel_restarted": true,
+    "run_all_via_interface": true,
+    "executed_cells": 20,
+    "in_order": true,
+    "errors": 0,
+    "processed_image_files": 3000,
+    "embedded_figures": 4,
+    "official_test_mAP50_percent": 95.97,
+    "binary_image_accuracy": 0.853,
+    "binary_metric_includes_training_validation": true,
+    "outputs_saved": true
   }
 }

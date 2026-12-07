@@ -18,7 +18,7 @@ The notebook is self-contained: it embeds our FP32 model and training history. *
 
 **VS Code:** install the Python and Jupyter extensions, open the notebook, select a Python kernel and choose **Run All**. **Colab:** upload the notebook and choose **Runtime → Run all**. The first cell installs missing NumPy, OpenCV and Matplotlib into the active kernel. Internet is needed for missing packages and the first pinned DeepPCB download (about 87 MiB); models are already embedded. A CPU is sufficient.
 
-These are notebook instructions; the Colab interface itself has not been tested. Local Python 3.9.6 and 3.12 checks are recorded with the release verification.
+Verified directly in **VS Code on Python 3.12.16 on 7 December 2026**: a fresh kernel and Run All completed all 20 code cells, processed all 3,000 files, generated four embedded figures and produced no errors. Local Python 3.9.6 and 3.12 checks are also recorded with the release verification. The Colab interface itself has not been verified.
 
 Alternatively:
 
@@ -32,6 +32,8 @@ jupyter notebook
 ## Explain the notebook
 
 Follow the same sequence as the numbered sections: **load pairs → find differences → align images → run our model → evaluate → inspect results**. Each of the 20 code cells has one clear purpose, from setup through evaluation and visualization. The notebook includes short **What to explain** notes and a **one-minute explanation**. Descriptive names distinguish development pairs, test pairs, label boxes and the model's confidence threshold. Evaluation helpers keep box matching and AP calculation separate from the main image loop.
+
+The graphs appear directly beneath their plotting cells. Optional PNG exports are in [notebook-graphs/](notebook-graphs/).
 
 ## Data and measured results
 
