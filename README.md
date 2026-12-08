@@ -10,15 +10,15 @@ The main project uses **one dataset: DeepPCB**. It compares a reference-based Op
 - [Jupyter notebook](Circuit%20Board%20Defect%20Detection.ipynb)
 - [Project report](Circuit%20Board%20Defect%20Detection%20Report.docx)
 
-The report and notebook are aligned to the same DeepPCB study. The report covers the rubric criteria, evaluates sources, explains the OpenCV methods and discusses the measured limitations.
+The report and notebook cover the same DeepPCB study. The current notebook has 26 cells across 20 main steps; the measured results and inspection methods are unchanged. The report covers the rubric criteria, evaluates sources, explains the OpenCV methods and discusses the measured limitations.
 
-The notebook is self-contained: it embeds our FP32 model and training history. **20 code cells**, **345 visible code lines**, approximately **13.7 MiB**. It processes **all 3,000 image files: 1,500 defective images and 1,500 normal references**, and separately recomputes the **official 500-image test score**, rather than displaying a cached neural-network score. The all-image diagnostic includes training and validation images. No PyTorch or model conversion is required to run it.
+The notebook is self-contained: it embeds our FP32 model and training history. **26 code cells**, **361 visible code lines**, approximately **13.7 MiB**. It processes **all 3,000 image files: 1,500 defective images and 1,500 normal references**, and separately recomputes the **official 500-image test score**, rather than displaying a cached neural-network score. The all-image diagnostic includes training and validation images. No PyTorch or model conversion is required to run it.
 
 ## Run
 
-**VS Code:** install the Python and Jupyter extensions, open the notebook, select a Python kernel and choose **Run All**. **Colab:** upload the notebook and choose **Runtime → Run all**. The first cell installs missing NumPy, OpenCV and Matplotlib into the active kernel. Internet is needed for missing packages and the first pinned DeepPCB download (about 87 MiB); models are already embedded. A CPU is sufficient.
+**VS Code:** install the Python and Jupyter extensions, open the notebook, select a Python kernel and choose **Run All**. **Colab:** upload the notebook and choose **Runtime → Run all**. The first cell installs missing NumPy, OpenCV and Matplotlib into the active kernel. Internet is needed for missing packages and the first pinned DeepPCB download (about 87 MiB); models are already embedded. A CPU is sufficient. The download reports progress, uses a 30-second socket timeout, retries up to three times and validates the ZIP before saving it. Seven small, collapsed data cells avoid sending the entire embedded model as one oversized code cell.
 
-Verified directly in **VS Code on Python 3.12.16 on 7 December 2026**: a fresh kernel and Run All completed all 20 code cells, processed all 3,000 files, generated four embedded figures and produced no errors. Local Python 3.9.6 and 3.12 checks are also recorded with the release verification. The Colab interface itself has not been verified.
+The corrected **26-cell notebook passed complete local Python 3.9.6 and 3.12.14 kernel runs**, processing all 3,000 files without errors, and **13 automated tests passed in each environment**. A full **Google Colab CPU run on Python 3.13.18 / OpenCV 5.1.0** also completed with the same 95.97% test mAP50 and 85.30% all-file diagnostic accuracy. Allow around 15–20 minutes for the complete 3,000-file Colab CPU evaluation; start Run All once and follow its progress messages. The earlier 20-cell layout also passed the VS Code interface on Python 3.12.16. Details are recorded in [verification.json](training/deeppcb/verification.json).
 
 Alternatively:
 
@@ -31,7 +31,7 @@ jupyter notebook
 
 ## Explain the notebook
 
-Follow the same sequence as the numbered sections: **load pairs → find differences → align images → run our model → evaluate → inspect results**. Each of the 20 code cells has one clear purpose, from setup through evaluation and visualization. The notebook includes short **What to explain** notes and a **one-minute explanation**. Descriptive names distinguish development pairs, test pairs, label boxes and the model's confidence threshold. Evaluation helpers keep box matching and AP calculation separate from the main image loop.
+Follow the same sequence as the numbered sections: **load pairs → find differences → align images → run our model → evaluate → inspect results**. The 20 numbered steps cover 26 code cells: 19 setup, processing and visualization cells plus seven collapsed model-data cells. The notebook includes short **What to explain** notes and a **one-minute explanation**. Descriptive names distinguish development pairs, test pairs, label boxes and the model's confidence threshold. Evaluation helpers keep box matching and AP calculation separate from the main image loop.
 
 The graphs appear directly beneath their plotting cells. Optional PNG exports are in [notebook-graphs/](notebook-graphs/).
 
