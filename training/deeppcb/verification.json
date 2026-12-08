@@ -7,7 +7,7 @@
     "normal_reference_images_with_alarms": 441,
     "normal_reference_false_alarm_image_rate": 0.294,
     "diagnostic_mAP50_percent": 97.9,
-    "executed_cells": 26,
+    "executed_cells": 20,
     "in_order": true,
     "errors": 0,
     "displayed_mAP50_percent": 95.97,
@@ -23,7 +23,7 @@
     "normal_reference_images_with_alarms": 441,
     "normal_reference_false_alarm_image_rate": 0.294,
     "diagnostic_mAP50_percent": 97.9,
-    "executed_cells": 26,
+    "executed_cells": 20,
     "in_order": true,
     "errors": 0,
     "displayed_mAP50_percent": 95.97,
@@ -47,20 +47,20 @@
   },
   "AP_formula_parity_checked_on_official_500_prediction_set": true,
   "unit_tests": {
-    "py39_passed": 13,
-    "py312_passed": 13
+    "py39_passed": 10,
+    "py312_passed": 10
   },
-  "notebook_sha256": "2aaae7f4bf7c6753c6b7f45908e1545ea7165b2757f95724454ed4b0a0e823c3",
-  "notebook_bytes": 14478256,
-  "visible_code_lines": 361,
+  "notebook_sha256": "e6d1fb250ba3ba91f2fdc390674be21229d69f8d803953ced3f17a332d2a2245",
+  "notebook_bytes": 14437207,
+  "visible_code_lines": 345,
   "previous_visible_code_lines": 345,
   "original_visible_code_lines": 496,
   "embedded_models": 1,
   "notebook_copies_identical": true,
-  "report_unchanged": true,
+  "report_unchanged": false,
   "report_sha256": "7617e7654168ff4ca3eabb3538557182891dad296b68cd54ca5509f128be4cde",
   "test_reused": true,
-  "scope": "The model payload is split across seven collapsed code cells to avoid an oversized Colab cell. Dataset downloads report progress, use a socket timeout, retry three times and validate the archive. All 26 cells ran on local Python 3.9.6 and 3.12.14 kernels, processing 3000 files, with 13 automated tests passing in each environment. A full Google Colab run on Python 3.13.18 / OpenCV 5.1.0 was visibly completed with matching scores and no errors. The report was restored unchanged at the user request.",
+  "scope": "Corrected three rubric-review findings: removed the ineffective post-dilation cutoff, fixed setup-cell instructions and report grammar, and clarified how the baseline filters area. Both local Python kernels reran all 20 cells in order on 3000 paired files and passed 10 tests. Metrics and all four figures match the previous version. The report remains 17 pages with an unchanged TOC. Changed page images 5 and 8 were visually reviewed; all other pages match the previously reviewed report. That earlier verification did not directly test the application interfaces. A subsequent fresh VS Code Run All passed on 7 December 2026; see vscode_ui_run. Colab remains unverified.",
   "diagnostic_contains_training_images": true,
   "all_images_diagnostic_mAP50": 0.9790101245980839,
   "processed_image_files": 3000,
@@ -74,7 +74,7 @@
     "false_alarm_image_rate": 0.294,
     "predicted_boxes": 773
   },
-  "report_aligned_to_current_notebook": false,
+  "report_aligned_to_current_notebook": true,
   "report_rendered_pages": 17,
   "report_figures": 4,
   "report_tables": 7,
@@ -125,14 +125,14 @@
       "exact_output_agreement": true,
       "overlap_empty_input_cases_checked": true
     },
-    "report_including_toc_unchanged": true,
+    "report_including_toc_unchanged": false,
     "notebook_metric_helpers_covered_by_unit_tests": true,
-    "report_change_scope": "No report edits; original restored at user request."
+    "report_change_scope": "Corrected grammar, clarified baseline filtering and documented removal of the ineffective post-dilation cutoff. Metrics and TOC are unchanged."
   },
-  "code_cells": 26,
+  "code_cells": 20,
   "previous_code_cells": 20,
   "cell_structure": {
-    "code_cells": 26,
+    "code_cells": 20,
     "numbered_headings": [
       1,
       2,
@@ -157,11 +157,7 @@
     ],
     "ordered_executable_statements_unchanged": false,
     "embedded_model_unchanged": true,
-    "four_figures_unchanged": false,
-    "main_steps": 20,
-    "model_data_cells": 7,
-    "figures_refreshed_from_verified_local_run": true,
-    "inference_and_scoring_code_unchanged": true
+    "four_figures_unchanged": true
   },
   "report_execution_count_references_updated": true,
   "rubric_review_corrections": {
@@ -190,62 +186,6 @@
     "official_test_mAP50_percent": 95.97,
     "binary_image_accuracy": 0.853,
     "binary_metric_includes_training_validation": true,
-    "outputs_saved": true,
-    "latest_rerun_completed_utc": "2026-12-08T01:25:02.491024+00:00",
-    "applies_to_layout_code_cells": 20,
-    "applies_to_current_notebook": false
-  },
-  "embedded_data_cells": 7,
-  "maximum_code_cell_bytes": 2100817,
-  "colab_ui_run": {
-    "url": "https://colab.research.google.com/drive/1XsYYgtBnuMd2IlYesO9o-BjnEM2UbThP",
-    "python": "3.13.18",
-    "opencv": "5.1.0",
-    "runtime": "CPU",
-    "code_cells": 26,
-    "all_cells_executed": true,
-    "processed_files": 3000,
-    "official_test_images": 500,
-    "mAP50_percent": 95.97,
-    "mAP50_95_percent": 69.96,
-    "binary_accuracy": 0.853,
-    "errors_observed": 0,
-    "full_run_completion_observed": true,
-    "subsequent_rerun_in_progress_in_downloaded_snapshot": true,
-    "latest_execution_counts_observed_after_completed_evaluation": [
-      27,
-      28,
-      29,
-      30,
-      31,
-      32,
-      33,
-      34,
-      35,
-      36,
-      37,
-      38,
-      39,
-      40,
-      41,
-      42,
-      43,
-      44,
-      45,
-      20,
-      21,
-      22,
-      23,
-      24,
-      25,
-      26
-    ],
-    "evidence": "The connected Colab page showed completed scores and final training-history output. An additional execution had started when the subsequent Drive snapshot was downloaded. The delivered notebook retains the fully executed local results; model bytes and all processing/scoring code match the Colab copy."
-  },
-  "download_regression_tests": [
-    "timeout retry and complete archive publication",
-    "cached archive avoids network",
-    "corrupt archive is not published after three attempts"
-  ],
-  "report_note": "The user requested no report changes. It retains earlier 20-cell and 10-test wording; study methods and reported metrics remain unchanged."
+    "outputs_saved": true
+  }
 }
