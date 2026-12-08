@@ -50,8 +50,8 @@
     "py39_passed": 10,
     "py312_passed": 10
   },
-  "notebook_sha256": "733243c5da2aaa61609962c1ab4b6a79dbae4cb651b25b8bfc6a16fcc7c48aee",
-  "notebook_bytes": 14438071,
+  "notebook_sha256": "e6d1fb250ba3ba91f2fdc390674be21229d69f8d803953ced3f17a332d2a2245",
+  "notebook_bytes": 14437207,
   "visible_code_lines": 345,
   "previous_visible_code_lines": 345,
   "original_visible_code_lines": 496,
